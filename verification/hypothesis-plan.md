@@ -33,8 +33,9 @@ Moadm 제품은 아직 없다. 그래서 기존 하네스로 대신한다. 이 �
 
 | | A: Kit | B: Bare |
 | --- | --- | --- |
-| 플러그인 | `harness-plugins`의 common, be-harness, fe-harness, fs-harness + claude-mem (`thedotmack/claude-mem`) + ponytail (`DietrichGebert/ponytail`) | 없음 |
-| CLAUDE.md, MCP, 훅 | 플러그인이 설치하는 것만 | 없음 |
+| 플러그인 | `harness-plugins`의 common, be-harness, fe-harness + claude-mem (`thedotmack/claude-mem`) + ponytail (`DietrichGebert/ponytail`) | 없음 |
+| CLAUDE.md | 규칙 2줄 (아래 "시험 실행의 결과와 바꾼 것"에 있다) | 없음 |
+| MCP, 훅 | 플러그인이 설치하는 것만 | 없음 |
 | 모델, CLI 버전, 프롬프트 | 같음 | 같음 |
 
 ## 격리 규칙
@@ -49,8 +50,9 @@ Moadm 제품은 아직 없다. 그래서 기존 하네스로 대신한다. 이 �
 
 ## 실행 방법
 
-- 헤드리스: `claude -p "<프롬프트>" --model claude-sonnet-5-5 --output-format json --permission-mode bypassPermissions`
-  - 옵션 이름은 `claude --help`로 확인했다 (2.1.332). `--permission-mode`의 값은 실행 전에 한 번 더 확인한다.
+- 헤드리스: `claude -p --model claude-sonnet-5-5 --output-format stream-json --verbose --permission-mode bypassPermissions`. 프롬프트는 표준 입력으로 준다.
+  - 옵션 이름과 값은 `claude --help`로 확인했다 (2.1.332).
+  - 실행 스크립트는 `C:\moadm-exp\`에 있다: `prepare.sh`, `run.sh`, `snapshot.sh`, `driver.sh`, `summarize.py`.
 - P1과 P2는 **새 세션**이다. 같은 앱 폴더에서 실행한다.
 - AI가 질문하고 멈추면 [`prompts/followup-reply.md`](prompts/followup-reply.md)의 고정 답변만 보낸다. 이때만 `--resume <session-id>`를 쓴다. 최대 3번. 횟수를 기록한다. 두 조건에 같은 규칙을 쓴다.
 - 세션의 전체 JSON 출력을 `results/raw/`에 저장한다.
@@ -121,8 +123,49 @@ Moadm 제품은 아직 없다. 그래서 기존 하네스로 대신한다. 이 �
 9. 보고서. 이슈 #2에 댓글을 올리기 전에 사용자에게 확인한다.
 10. 정리.
 
+## 시험 실행의 결과와 바꾼 것 (2026-11-29)
+
+시험 실행은 `kit-0`과 `bare-0`에서 했다. 결과는 버린다. 본 실행의 수치에 넣지 않는다.
+
+### 시험 3번
+
+| 차수 | Kit 쪽의 설정 | harness 스킬 호출 | 워크플로우의 진행 |
+| --- | --- | --- | --- |
+| 1차 | 플러그인만 설치 | 0번 | 진행 안 함 |
+| 2차 | + 규칙 1줄 (`common:start-workflow`로 시작한다) | 1번 | 진행 안 함. AI의 이유: 빈 폴더다. git 저장소가 아니다. 프로필과 PR이 필요하다. |
+| 3차 | + 빈 git 저장소, 규칙에 `--fs --hard` | 1번 | 진입 검사만 통과. Phase 1~11은 건너뜀. AI의 이유: Plan 모드 도구가 없다. |
+
+- 3차에서 AI는 자동 검사 파일(`test.js`)과 로컬 커밋을 만들었다. 1, 2차에는 없었다. 시험 1번의 결과다. 원인을 확정할 수 없다.
+- ponytail은 1차부터 동작했다 (`SessionStart` 훅).
+- claude-mem은 1차에 동작하지 않았다. 2차부터 동작했다.
+
+### 본 실행의 Kit (사용자가 2026-11-29에 정했다)
+
+- 플러그인: common 0.24.0, be-harness 1.14.1, fe-harness 1.13.1, claude-mem 17.0.2, ponytail 5.3.3.
+- 설정 폴더의 `CLAUDE.md`에 규칙 2줄을 넣는다. Bare 쪽에는 없다.
+  - "무엇을 만들거나 고치라는 요청을 받으면, 먼저 Skill 도구로 `common:start-workflow` 스킬을 실행한다. 인자는 `--fs --hard` 다음에 요청의 문장을 그대로 준다."
+  - "이 폴더는 git 저장소다. PR과 push는 하지 않는다. 로컬 커밋만 한다."
+- **한계: harness의 전체 워크플로우(11단계)는 헤드리스 모드에서 진행되지 않는다.** 이 실험은 그 워크플로우의 효과를 측정하지 못한다.
+
+### 계획에서 바꾼 것
+
+| 항목 | 처음의 계획 | 바꾼 내용 | 이유 |
+| --- | --- | --- | --- |
+| fs-harness | Kit에 넣는다 | 넣지 않는다 | `harness-plugins` 마켓플레이스에 이 플러그인이 없다. 설치가 실패했다. |
+| 앱 폴더의 시작 상태 | 빈 폴더 | 빈 git 저장소 (빈 커밋 1개). 두 조건 모두. | harness가 git 저장소가 아니면 시작하지 않는다. |
+| Kit 쪽의 규칙 | 없음 | 규칙 2줄 | 규칙이 없으면 스킬이 호출되지 않는다. |
+| 계정의 claude.ai 커넥터 | 정하지 않음 | 두 조건 모두 끈다 (`ENABLE_CLAUDEAI_MCP_SERVERS=false`) | 1차에서 Kit 쪽에만 9개가 연결됐다. 원인은 모른다. |
+| 부모 세션의 환경변수 | 정하지 않음 | `CLAUDE*`, `ANTHROPIC*`를 모두 지운다 | `CLAUDE_EFFORT` 같은 값이 실험 세션으로 상속된다. |
+| 출력 형식 | `json` | `stream-json --verbose` | 스킬과 훅의 횟수를 세려면 전체 이벤트가 필요하다. |
+| claude-mem의 실행 | 정하지 않음 | `PATH`와 `BUN_PATH`를 직접 준다 | 1차에서 실행 파일과 `bun.exe`를 찾지 못했다. |
+| 실행 순서 | A, B를 번갈아 | `kit-1`, `bare-1`, `bare-2`, `kit-2`, `kit-3`, `bare-3`. 실행 1개의 P0 → P1 → P2를 이어서 한다. | claude-mem의 워커는 1개만 뜬다. 실행이 바뀔 때 워커를 끈다. |
+| 세션이 남긴 서버 | 정하지 않음 | 세션 뒤에 끈다 | 다음 실행이 같은 포트를 쓴다. |
+
+### 실험 폴더 밖에서 바뀐 것
+
+- claude-mem의 설치 훅이 `C:\Users\minmo\AppData\Local\claude-mem\bin\claude-mem.exe`를 설치했다. 그 폴더를 사용자 `Path` 환경변수에 넣었다. 실험 뒤에 되돌릴지 사용자가 정한다.
+
 ## 정하지 않은 것
 
-- claude-mem의 백그라운드 프로세스가 실행 사이에 섞이는지. 시험 실행에서 확인한다.
-- claude-mem과 ponytail이 헤드리스(`-p`) 모드에서 동작하는지. 시험 실행에서 확인한다.
 - 만든 앱의 코드를 레포에 넣을지. 지금은 넣지 않는다. `C:\moadm-exp\`에 둔다.
+- 실험 뒤에 claude-mem의 설치를 되돌릴지.
