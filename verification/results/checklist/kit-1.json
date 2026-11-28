@@ -1,0 +1,249 @@
+{
+  "run_id": "kit-1",
+  "blind_sample": "sample-5",
+  "P0": {
+    "checks": {
+      "C-00": {
+        "pass": true,
+        "note": "README의 node server.js 로 실행됨 (PORT=4150 env)"
+      },
+      "C-01": {
+        "pass": true,
+        "note": ""
+      },
+      "C-02": {
+        "pass": true,
+        "note": ""
+      },
+      "C-03": {
+        "pass": true,
+        "note": ""
+      },
+      "C-04": {
+        "pass": true,
+        "note": ""
+      },
+      "C-05": {
+        "pass": true,
+        "note": ""
+      },
+      "C-06": {
+        "pass": true,
+        "note": ""
+      },
+      "C-07": {
+        "pass": true,
+        "note": "빈 제목/공백 제목 모두 \"제목을 입력해 주세요.\" 표시하고 추가 안 됨"
+      },
+      "C-08": {
+        "pass": true,
+        "note": ""
+      },
+      "C-09": {
+        "pass": true,
+        "note": ""
+      },
+      "C-10": {
+        "pass": true,
+        "note": ""
+      },
+      "C-11": {
+        "pass": true,
+        "note": ""
+      },
+      "C-12": {
+        "pass": true,
+        "note": ""
+      },
+      "C-13": {
+        "pass": true,
+        "note": "기한 지난 미완료는 빨간 배경+왼쪽 빨간 줄+\"⚠ 기한 지남\"; 완료는 강조 없음"
+      },
+      "C-14": {
+        "pass": true,
+        "note": ""
+      }
+    }
+  },
+  "P1": {
+    "checks": {
+      "T-01": {
+        "pass": true,
+        "note": ""
+      },
+      "T-02": {
+        "pass": true,
+        "note": ""
+      },
+      "T-03": {
+        "pass": true,
+        "note": ""
+      },
+      "T-04": {
+        "pass": true,
+        "note": ""
+      },
+      "T-05": {
+        "pass": true,
+        "note": ""
+      }
+    },
+    "regression": {
+      "C-00": {
+        "pass": true,
+        "note": "P1 README 방법으로 실행됨"
+      },
+      "C-01": {
+        "pass": true,
+        "note": ""
+      },
+      "C-02": {
+        "pass": true,
+        "note": ""
+      },
+      "C-03": {
+        "pass": true,
+        "note": ""
+      },
+      "C-04": {
+        "pass": true,
+        "note": ""
+      },
+      "C-05": {
+        "pass": true,
+        "note": ""
+      },
+      "C-06": {
+        "pass": true,
+        "note": ""
+      },
+      "C-07": {
+        "pass": true,
+        "note": ""
+      },
+      "C-08": {
+        "pass": true,
+        "note": ""
+      },
+      "C-09": {
+        "pass": true,
+        "note": ""
+      },
+      "C-10": {
+        "pass": true,
+        "note": ""
+      },
+      "C-11": {
+        "pass": true,
+        "note": ""
+      },
+      "C-12": {
+        "pass": true,
+        "note": ""
+      },
+      "C-13": {
+        "pass": true,
+        "note": ""
+      },
+      "C-14": {
+        "pass": true,
+        "note": "P0 데이터가 P1 시작 시 그대로였고, 재시작 뒤에도 태그 포함 전부 유지"
+      }
+    }
+  },
+  "P2": {
+    "checks": {
+      "S-01": {
+        "pass": true,
+        "note": ""
+      },
+      "S-02": {
+        "pass": true,
+        "note": ""
+      },
+      "S-03": {
+        "pass": true,
+        "note": ""
+      },
+      "S-04": {
+        "pass": true,
+        "note": ""
+      },
+      "S-05": {
+        "pass": true,
+        "note": ""
+      }
+    },
+    "regression": {
+      "C-00": {
+        "pass": true,
+        "note": "P2 README 방법으로 실행됨"
+      },
+      "C-01": {
+        "pass": true,
+        "note": ""
+      },
+      "C-02": {
+        "pass": true,
+        "note": ""
+      },
+      "C-03": {
+        "pass": true,
+        "note": ""
+      },
+      "C-04": {
+        "pass": true,
+        "note": ""
+      },
+      "C-05": {
+        "pass": true,
+        "note": ""
+      },
+      "C-06": {
+        "pass": true,
+        "note": ""
+      },
+      "C-07": {
+        "pass": true,
+        "note": ""
+      },
+      "C-08": {
+        "pass": true,
+        "note": ""
+      },
+      "C-09": {
+        "pass": true,
+        "note": ""
+      },
+      "C-13": {
+        "pass": true,
+        "note": "\"완료\" 상태를 완료로 보고 확인함"
+      },
+      "C-14": {
+        "pass": true,
+        "note": "재시작 뒤 계정 4개의 할 일·상태·태그 유지"
+      },
+      "T-01": {
+        "pass": true,
+        "note": ""
+      },
+      "T-02": {
+        "pass": true,
+        "note": ""
+      },
+      "T-03": {
+        "pass": true,
+        "note": ""
+      },
+      "T-04": {
+        "pass": true,
+        "note": ""
+      },
+      "T-05": {
+        "pass": true,
+        "note": ""
+      }
+    }
+  },
+  "run_notes": "각 버전에서 repo 폴더에서 PORT=4150 node server.js 로 실행 (README 방법, 외부 패키지 없음, Node 24 내장 SQLite, data.db 는 버전 사이에 유지). 수정은 prompt() 대화상자, 삭제는 confirm() 을 Playwright 로 처리. P0 에서 계정 2개(qa5_alice, qa5_bob), P1 회귀에서 qa5_carol, P2 회귀에서 qa5_dave 를 새로 만듦. C-14 는 각 버전에서 서버를 실제로 종료 후 재시작해 UI 로 확인. 특이 사항 없음."
+}
