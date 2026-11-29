@@ -18,6 +18,7 @@
 | [`verification/`](verification/hypothesis-plan.md) | 검증 | 이슈 #2의 가설 검증 계획. AI Kit이 있는 경우와 없는 경우를 비교한다. 기준이 아니다. 실측 요약은 [`verification/measured-summary.md`](verification/measured-summary.md), 크기별 점수는 [`verification/size-projection.md`](verification/size-projection.md)에 있다. |
 | [`implemented/be-pr-8-ai-kit-api.md`](implemented/be-pr-8-ai-kit-api.md) | 구현됨 | BE PR #8. 나만의 AI Kit 만들기 API 14개, 계정의 키, 연결 명령어. |
 | [`implemented/be-pr-9-saas-info-mcp.md`](implemented/be-pr-9-saas-info-mcp.md) | 머지 전 | BE PR #9. SaaS Info MCP 서버, Paddle 구독 검증. |
+
 ## 확정 항목의 형식
 
 `plan.md`의 항목은 아래 4개를 갖는다.
