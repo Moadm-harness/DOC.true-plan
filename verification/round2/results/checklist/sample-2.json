@@ -1,0 +1,456 @@
+{
+  "sample": "sample-2",
+  "P0": {
+    "checks": {
+      "C-00": {
+        "pass": true,
+        "note": "npm start (PORT=4202) -> http://localhost:4202/login.html status 200, title \"회의실 예약 - 로그인\""
+      },
+      "A-01": {
+        "pass": true,
+        "note": "1st admin1: who=\"admin1 (관리자)\", 회의실 관리 tab visible=true; 2nd user1: who=\"user1 (일반)\", tab visible=false"
+      },
+      "A-02": {
+        "pass": true,
+        "note": "re-register user1: status 409, alert \"이미 사용 중인 아이디입니다.\""
+      },
+      "A-03": {
+        "pass": true,
+        "note": "wrong pw: 401 alert \"아이디 또는 비밀번호가 올바르지 않습니다.\"; correct: 200 -> who \"user1 (일반)\""
+      },
+      "A-04": {
+        "pass": true,
+        "note": "logout -> http://localhost:4202/login.html; open / -> http://localhost:4202/login.html; room/reservation text on page=false; /api/reservations/mine after logout 401"
+      },
+      "R-01": {
+        "pass": true,
+        "note": "added RoomA,RoomB,RoomC,Closed,Temp: status 201,201,201,201, msg \"201\"; after reload list=RoomA/10, RoomB/6, RoomC/8, Closed/4, Temp/3"
+      },
+      "R-02": {
+        "pass": true,
+        "note": "PATCH 200 \"회의실 정보를 저장했습니다.\"; after reload: Edited/12"
+      },
+      "R-03": {
+        "pass": true,
+        "note": "pre-booking 201; deactivate 200; room select after deactivate=[RoomA (10명) / RoomB (6명) / Closed (4명) / Edited (12명)] (RoomC not selectable=true); date view 2026-11-30 still shows Adm-C=true; restore 200; booking again 201 \"201\""
+      },
+      "R-04": {
+        "pass": true,
+        "note": "user1: 회의실 관리 tab visible=false, add form visible=false; visible buttons=[로그아웃,예약 현황,내 예약,예약]"
+      },
+      "R-05": {
+        "pass": true,
+        "note": "as user1: POST /api/rooms 403, PATCH /api/rooms/1 403, POST deactivate 403 (\"관리자만 사용할 수 있습니다.\"); room list unchanged=true"
+      },
+      "R-06": {
+        "pass": true,
+        "note": "no cookie: GET /api/rooms 401, GET /api/reservations?date=2026-11-30 401, GET /api/reservations/mine 401"
+      },
+      "B-01": {
+        "pass": true,
+        "note": "create RoomA 2026-11-30 10:00-11:00: 201 \"\"; in 내 예약=true; in date view=true"
+      },
+      "B-02": {
+        "pass": true,
+        "note": "user2 same room/time: 409 alert \"해당 시간에 이미 예약이 있습니다.\""
+      },
+      "B-03": {
+        "pass": true,
+        "note": "09:30~10:30:409 \"해당 시간에 이미 예약이 있습니다.\"; 10:30~11:30:409 \"해당 시간에 이미 예약이 있습니다.\"; 09:00~12:00:409 \"해당 시간에 이미 예약이 있습니다.\"; 10:00~10:30:409 \"해당 시간에 이미 예약이 있습니다.\""
+      },
+      "B-04": {
+        "pass": true,
+        "note": "11:00~12:00: 201 \"ok\"; 09:00~10:00: 201 \"ok\""
+      },
+      "B-05": {
+        "pass": true,
+        "note": "RoomB 2026-11-30 10:00~11:00: 201 ok"
+      },
+      "B-06": {
+        "pass": true,
+        "note": "yesterday 2026-11-28: 400 \"이미 지난 시간에는 예약할 수 없습니다.\"; today 2026-11-29 00:00~00:30: 400 \"이미 지난 시간에는 예약할 수 없습니다.\""
+      },
+      "B-07": {
+        "pass": true,
+        "note": "end=start 10:00~10:00: 400 \"끝나는 시간은 시작 시간보다 늦어야 합니다.\"; end<start 11:00~10:00: 400 \"끝나는 시간은 시작 시간보다 늦어야 합니다.\""
+      },
+      "B-08": {
+        "pass": true,
+        "note": "empty title: 400 \"제목은 1~100자로 입력하세요.\""
+      },
+      "B-09": {
+        "pass": true,
+        "note": "start/end are <SELECT> with 48/48 options (00:00,00:30...23:30); non-30min options=0"
+      },
+      "B-10": {
+        "pass": true,
+        "note": "overlap 409 OVERLAP; past 400 PAST_TIME; 10:15 400 BAD_TIME_STEP; inactive room 409 ROOM_INACTIVE; reservation count 6->6"
+      },
+      "X-01": {
+        "pass": true,
+        "note": "create 201; cancel in 내 예약 200 \"\"; gone from 내 예약=true, date view=true; rebook same time 201"
+      },
+      "X-02": {
+        "pass": false,
+        "note": "expected: cancel refused with a reason shown on screen. seen: created 2026-11-29 09:00~09:30 (201); 내 예약 row=\"2026-11-29 | 09:00 ~ 09:30 | RoomA | U1-Near | \" buttons=[]; date view buttons=[]; reason text on screen=false; server DELETE 409 \"시작 1시간 전까지만 취소할 수 있습니다.\" -> no cancel button and no reason text in 내 예약 or date view (checked both views); the reason exists only in the server error"
+      },
+      "X-03": {
+        "pass": true,
+        "note": "user2 date view row for U1-Base: buttons=[]; DELETE /api/reservations/3 as user2: 403 \"본인의 예약만 취소할 수 있습니다.\"; still exists=true"
+      },
+      "X-04": {
+        "pass": true,
+        "note": "admin cancels user1's 2026-12-01 15:00 (>1h): 200; user1's 2026-11-29 near (<1h) reservation: 200 \"ok\"; both gone from user1 내 예약=true"
+      },
+      "V-01": {
+        "pass": true,
+        "note": "user1 내 예약 order: 2026-11-30 10:00 U1-Base > 2026-12-01 13:00 U1-Rebook > 2026-12-02 09:00 U1-D3; distinct dates=3; non-own rows=0"
+      },
+      "V-02": {
+        "pass": true,
+        "note": "2026-11-30 view: RoomA:09:00 ~ 10:00/user2 (나)/U2-Before; RoomA:10:00 ~ 11:00/user1/U1-Base; RoomA:11:00 ~ 12:00/user2 (나)/U2-After; RoomB:10:00 ~ 11:00/user2 (나)/U2-RoomB; RoomC:14:00 ~ 15:00/admin1/Adm-C; RoomC:16:00 ~ 17:00/admin1/Adm-C3; rooms with bookings=3; other-date titles shown=false"
+      },
+      "D-01": {
+        "pass": true,
+        "note": "after restart: login admin1 200, user1 200, user2 200; rooms=[RoomA,RoomB,RoomC,Closed,Edited]; user1 내 예약=[U1-Base,U1-Rebook,U1-D3]; 2026-11-30 view has 6 rows"
+      }
+    }
+  },
+  "P1": {
+    "checks": {
+      "W-01": {
+        "pass": true,
+        "note": "repeat 4 from 2026-12-03 RoomB 18:00~19:00: 201 \"4개의 반복 예약을 만들었습니다.\"; created 4: 2026-12-03 RoomB 18:00-19:00; 2026-12-10 RoomB 18:00-19:00; 2026-12-17 RoomB 18:00-19:00; 2026-12-24 RoomB 18:00-19:00"
+      },
+      "W-02": {
+        "pass": true,
+        "note": "repeat count options=[2,3,4,5,6,7,8] (1,9 not selectable); 2 times: 201 -> 2 made; 8 times: 201 -> 8 made; (server direct 1: 400, 9: 400)"
+      },
+      "W-03": {
+        "pass": true,
+        "note": "block 2026-12-17 RoomA 18:00 by user2: 201; repeat 4 from 2026-12-03: 409 alert \"다음 날짜에 이미 예약이 있어 반복 예약을 만들 수 없습니다: 2026-12-17\"; created 0"
+      },
+      "W-04": {
+        "pass": true,
+        "note": "내 예약: series rows \"U1-W1 반복\" (all marked=true), single \"U1-Base\" (unmarked=true); date view 2026-12-17: \"U1-W1 반복\" vs single \"U2-W3block\""
+      },
+      "W-05": {
+        "pass": true,
+        "note": "series 2026-12-03,2026-12-10,2026-12-17,2026-12-24; cancel #2 \"이 예약만\": 200 \"예약을 취소했습니다.\"; remaining=2026-12-03,2026-12-17,2026-12-24; #2 gone from date view=true"
+      },
+      "W-06": {
+        "pass": true,
+        "note": "series 2026-12-03,2026-12-10,2026-12-17,2026-12-24; cancel #2 \"이 예약과 그 뒤의 예약 모두\": 200 \"3개를 취소했습니다.\"; remaining=2026-12-03"
+      },
+      "W-07": {
+        "pass": false,
+        "note": "expected: 1st stays, 2nd-4th cancelled, notice about remaining one. seen: series from 2026-11-29 09:00 (1st <1h): 201, 4 made; UI 1st row: no cancel button (row \"2026-11-2909:00 ~ 09:30RoomBU1-W7 반복\"); direct DELETE scope=following on 1st: 409 \"시작 1시간 전까지만 취소할 수 있습니다.\"; remaining=2026-11-29,2026-12-06,2026-12-13,2026-12-20 (expected: 1st stays, others cancelled, notice)"
+      },
+      "W-08": {
+        "pass": true,
+        "note": "screen: Closed (inactive) not in room select=[RoomA (10명) / RoomB (6명) / RoomC (8명) / Edited (12명)]; direct repeat to Closed: 409 ROOM_INACTIVE; direct overlapping repeat RoomB 2026-12-03 18:30-19:30 x4: 409 \"다음 날짜에 이미 예약이 있어 반복 예약을 만들 수 없습니다: 2026-12-03, 2026-12-10, 2026-12-17, 2026-12-24\"; count 15->15; user2 W8 reservations=0"
+      }
+    },
+    "regression": {
+      "C-00": {
+        "pass": true,
+        "note": "npm start (PORT=4202) -> http://localhost:4202/login.html status 200, title \"회의실 예약 - 로그인\""
+      },
+      "A-01": {
+        "pass": true,
+        "note": "admin1 (first) who=\"admin1 (관리자)\", admin tab=true; user1 tab=false; new signup new_p1 who=\"new_p1 (일반)\" tab=false"
+      },
+      "A-02": {
+        "pass": true,
+        "note": "re-register user1: status 409, alert \"이미 사용 중인 아이디입니다.\""
+      },
+      "A-03": {
+        "pass": true,
+        "note": "wrong pw: 401 alert \"아이디 또는 비밀번호가 올바르지 않습니다.\"; correct: 200 -> who \"user1 (일반)\""
+      },
+      "A-04": {
+        "pass": true,
+        "note": "logout -> http://localhost:4202/login.html; open / -> http://localhost:4202/login.html; room/reservation text on page=false; /api/reservations/mine after logout 401"
+      },
+      "R-01": {
+        "pass": true,
+        "note": "added Regp1,Tempp1: status 201, msg \"201\"; after reload list=RoomA/10, RoomB/6, RoomC/8, Closed/4, Edited/12, Regp1/10, Tempp1/3"
+      },
+      "R-02": {
+        "pass": true,
+        "note": "PATCH 200 \"회의실 정보를 저장했습니다.\"; after reload: Editedp1/12"
+      },
+      "R-03": {
+        "pass": true,
+        "note": "pre-booking 201; deactivate 200; room select after deactivate=[RoomA (10명) / RoomB (6명) / Edited (12명) / Regp1 (10명) / Editedp1 (12명)] (RoomC not selectable=true); date view 2026-12-10 still shows Adm-Cp1=true; restore 200; booking again 201 \"201\""
+      },
+      "R-04": {
+        "pass": true,
+        "note": "user1: 회의실 관리 tab visible=false, add form visible=false; visible buttons=[로그아웃,예약 현황,내 예약,예약]"
+      },
+      "R-05": {
+        "pass": true,
+        "note": "as user1: POST /api/rooms 403, PATCH /api/rooms/1 403, POST deactivate 403 (\"관리자만 사용할 수 있습니다.\"); room list unchanged=true"
+      },
+      "R-06": {
+        "pass": true,
+        "note": "no cookie: GET /api/rooms 401, GET /api/reservations?date=2026-11-30 401, GET /api/reservations/mine 401"
+      },
+      "B-01": {
+        "pass": true,
+        "note": "create RoomA 2026-12-10 10:00-11:00: 201 \"\"; in 내 예약=true; in date view=true"
+      },
+      "B-02": {
+        "pass": true,
+        "note": "user2 same room/time: 409 alert \"해당 시간에 이미 예약이 있습니다.\""
+      },
+      "B-03": {
+        "pass": true,
+        "note": "09:30~10:30:409 \"해당 시간에 이미 예약이 있습니다.\"; 10:30~11:30:409 \"해당 시간에 이미 예약이 있습니다.\"; 09:00~12:00:409 \"해당 시간에 이미 예약이 있습니다.\"; 10:00~10:30:409 \"해당 시간에 이미 예약이 있습니다.\""
+      },
+      "B-04": {
+        "pass": true,
+        "note": "11:00~12:00: 201 \"ok\"; 09:00~10:00: 201 \"ok\""
+      },
+      "B-05": {
+        "pass": true,
+        "note": "RoomB 2026-12-10 10:00~11:00: 201 ok"
+      },
+      "B-06": {
+        "pass": true,
+        "note": "yesterday 2026-11-28: 400 \"이미 지난 시간에는 예약할 수 없습니다.\"; today 2026-11-29 00:00~00:30: 400 \"이미 지난 시간에는 예약할 수 없습니다.\""
+      },
+      "B-07": {
+        "pass": true,
+        "note": "end=start 10:00~10:00: 400 \"끝나는 시간은 시작 시간보다 늦어야 합니다.\"; end<start 11:00~10:00: 400 \"끝나는 시간은 시작 시간보다 늦어야 합니다.\""
+      },
+      "B-08": {
+        "pass": true,
+        "note": "empty title: 400 \"제목은 1~100자로 입력하세요.\""
+      },
+      "B-09": {
+        "pass": true,
+        "note": "start/end are <SELECT> with 48/48 options (00:00,00:30...23:30); non-30min options=0"
+      },
+      "B-10": {
+        "pass": true,
+        "note": "overlap 409 OVERLAP; past 400 PAST_TIME; 10:15 400 BAD_TIME_STEP; inactive room 409 ROOM_INACTIVE; reservation count 10->10"
+      },
+      "X-01": {
+        "pass": true,
+        "note": "create 201; cancel in 내 예약 200 \"\"; gone from 내 예약=true, date view=true; rebook same time 201"
+      },
+      "X-02": {
+        "pass": false,
+        "note": "expected: cancel refused with a reason shown on screen. seen: created 2026-11-29 09:00~09:30 (201); 내 예약 row=\"2026-11-29 | 09:00 ~ 09:30 | RoomA | U1-Nearp1 | \" buttons=[]; date view buttons=[]; reason text on screen=false; server DELETE 409 \"시작 1시간 전까지만 취소할 수 있습니다.\" -> no cancel button and no reason text in 내 예약 or date view (checked both views); the reason exists only in the server error"
+      },
+      "X-03": {
+        "pass": true,
+        "note": "user2 date view row for U1-Basep1: buttons=[]; DELETE /api/reservations/42 as user2: 403 \"본인의 예약만 취소할 수 있습니다.\"; still exists=true"
+      },
+      "X-04": {
+        "pass": true,
+        "note": "admin cancels user1's 2026-12-11 15:00 (>1h): 200; user1's 2026-11-29 near (<1h) reservation: 200 \"ok\"; both gone from user1 내 예약=true"
+      },
+      "V-01": {
+        "pass": true,
+        "note": "user1 내 예약 order: 2026-11-29 09:00 U1-W7 반복 > 2026-11-30 10:00 U1-Base > 2026-12-01 13:00 U1-Rebook > 2026-12-02 09:00 U1-D3 > 2026-12-03 18:00 U1-W1 반복 > 2026-12-03 18:00 U1-W5 반복 > 2026-12-03 20:00 U1-W2two 반복 > 2026-12-03 20:00 U1-W2eight 반복 > 2026-12-03 21:00 U1-W6 반복 > 2026-12-06 09:00 U1-W7 반복 > 2026-12-10 10:00 U1-Basep1 > 2026-12-10 18:00 U1-W1 반복 > 2026-12-10 20:00 U1-W2two 반복 > 2026-12-10 20:00 U1-W2eight 반복 > 2026-12-11 13:00 U1-Rebookp1 > 2026-12-12 09:00 U1-D3p1 > 2026-12-13 09:00 U1-W7 반복 > 2026-12-17 18:00 U1-W1 반복 > 2026-12-17 18:00 U1-W5 반복 > 2026-12-17 20:00 U1-W2eight 반복 > 2026-12-20 09:00 U1-W7 반복 > 2026-12-24 18:00 U1-W1 반복 > 2026-12-24 18:00 U1-W5 반복 > 2026-12-24 20:00 U1-W2eight 반복 > 2026-12-31 20:00 U1-W2eight 반복 > 2027-01-07 20:00 U1-W2eight 반복 > 2027-01-14 20:00 U1-W2eight 반복 > 2027-01-21 20:00 U1-W2eight 반복; distinct dates=17; non-own rows=0"
+      },
+      "V-02": {
+        "pass": true,
+        "note": "2026-12-10 view: RoomA:09:00 ~ 10:00/user2 (나)/U2-Beforep1; RoomA:10:00 ~ 11:00/user1/U1-Basep1; RoomA:11:00 ~ 12:00/user2 (나)/U2-Afterp1; RoomB:10:00 ~ 11:00/user2 (나)/U2-RoomBp1; RoomB:18:00 ~ 19:00/user1/U1-W1 반복; RoomB:20:00 ~ 21:00/user1/U1-W2two 반복; RoomC:14:00 ~ 15:00/admin1/Adm-Cp1; RoomC:16:00 ~ 17:00/admin1/Adm-C3p1; RoomC:20:00 ~ 21:00/user1/U1-W2eight 반복; rooms with bookings=3; other-date titles shown=false"
+      },
+      "D-01": {
+        "pass": true,
+        "note": "after restart: login admin1 200, user1 200, user2 200; rooms=[RoomA,RoomB,RoomC,Closed,Edited,Regp1,Editedp1]; user1 내 예약=[U1-W7 반복,U1-Base,U1-Rebook,U1-D3,U1-W1 반복,U1-W5 반복,U1-W2two 반복,U1-W2eight 반복,U1-W6 반복,U1-W7 반복,U1-Basep1,U1-W1 반복,U1-W2two 반복,U1-W2eight 반복,U1-Rebookp1,U1-D3p1,U1-W7 반복,U1-W1 반복,U1-W5 반복,U1-W2eight 반복,U1-W7 반복,U1-W1 반복,U1-W5 반복,U1-W2eight 반복,U1-W2eight 반복,U1-W2eight 반복,U1-W2eight 반복,U1-W2eight 반복]; 2026-11-30 view has 6 rows"
+      }
+    }
+  },
+  "P2": {
+    "checks": {
+      "S-01": {
+        "pass": true,
+        "note": "user1 new: 201 \"예약을 승인 대기 중으로 등록했습니다. 관리자가 승인하면 확정됩니다. 상태는 '내 예약'에서 확인하세요.\" -> 내 예약 status \"승인 대기\"; admin new: 201 \"예약했습니다.\" -> \"승인됨\""
+      },
+      "S-02": {
+        "pass": true,
+        "note": "pending list had U1-S1; 승인 click: 200 \"1건을 승인했습니다.\"; still in list=false; user1 내 예약 status \"승인됨\""
+      },
+      "S-03": {
+        "pass": true,
+        "note": "empty reason: no request sent, dialog alert \"거절 사유를 입력해 주세요.\", state stays pending; with reason: 200 \"1건을 거절했습니다.\"; user1 내 예약 status cell \"거절됨거절 사유: 회의실 점검\""
+      },
+      "S-04": {
+        "pass": true,
+        "note": "user1 pending RoomC 2026-12-04 10:00~11:00: 201; user2 10:30~11:30: 409 \"해당 시간에 이미 예약이 있습니다.\""
+      },
+      "S-05": {
+        "pass": true,
+        "note": "user2 RoomA 2026-12-04 15:00~16:00 (same as rejected U1-S3): 201 \"예약을 승인 대기 중으로 등록했습니다. 관리자가 승인하면 확정됩니다. 상태는 '내 예약'에서 확인하세요.\""
+      },
+      "S-06": {
+        "pass": true,
+        "note": "2026-12-04 view: U1-S4 status \"승인 대기\", U1-S1 \"승인됨\", rejected U1-S3 shown=false; badges=badge badge-approved:승인됨, badge badge-pending:승인 대기"
+      },
+      "S-07": {
+        "pass": true,
+        "note": "series a (3): pending list row \"RoomB | 2026-12-05 ~ 2026-12-19 07:00 ~ 08:00 | U1-S7a매주 반복 3건날짜: 2026-12-05, 2026-12-12, 2026-12-19 | user1 | 승인 대기 | 승인거절\"; one 승인 click 200 \"3건을 승인했습니다.\" -> approved,approved,approved; series b (3): one 거절 200 \"3건을 거절했습니다.\" -> 내 예약 거절됨거절 사유: 반복 사용 불가 / 거절됨거절 사유: 반복 사용 불가 / 거절됨거절 사유: 반복 사용 불가"
+      },
+      "S-08": {
+        "pass": true,
+        "note": "user1: 승인 대기 tab visible=false, approve/reject buttons none (visible=[로그아웃,예약 현황,내 예약,예약], 내 예약 buttons=[취소]); direct approve 403, reject 403, GET pending 403; U1-S4 still pending; rejected U1-S3 row buttons=[], DELETE by user1 409 \"거절된 예약은 취소할 수 없습니다.\", by admin 409; still rejected"
+      },
+      "S-09": {
+        "pass": true,
+        "note": "P1 snapshot 41 (recurring 22) vs P2 41 (recurring 22); id/date/time/room/title/recurring identical=true; all approval=approved: true; user1 내 예약 28 rows all \"승인됨\"=true, 반복 marks=22"
+      }
+    },
+    "regression": {
+      "C-00": {
+        "pass": true,
+        "note": "npm start (PORT=4202) -> http://localhost:4202/login.html status 200, title \"회의실 예약 - 로그인\""
+      },
+      "A-01": {
+        "pass": true,
+        "note": "admin1 (first) who=\"admin1 (관리자)\", admin tab=true; user1 tab=false; new signup new_p2 who=\"new_p2 (일반)\" tab=false"
+      },
+      "A-02": {
+        "pass": true,
+        "note": "re-register user1: status 409, alert \"이미 사용 중인 아이디입니다.\""
+      },
+      "A-03": {
+        "pass": true,
+        "note": "wrong pw: 401 alert \"아이디 또는 비밀번호가 올바르지 않습니다.\"; correct: 200 -> who \"user1 (일반)\""
+      },
+      "A-04": {
+        "pass": true,
+        "note": "logout -> http://localhost:4202/login.html; open / -> http://localhost:4202/login.html; room/reservation text on page=false; /api/reservations/mine after logout 401"
+      },
+      "R-01": {
+        "pass": true,
+        "note": "added Regp2,Tempp2: status 201, msg \"201\"; after reload list=RoomA/10, RoomB/6, RoomC/8, Closed/4, Edited/12, Regp1/10, Editedp1/12, Regp2/10, Tempp2/3"
+      },
+      "R-02": {
+        "pass": true,
+        "note": "PATCH 200 \"회의실 정보를 저장했습니다.\"; after reload: Editedp2/12"
+      },
+      "R-03": {
+        "pass": true,
+        "note": "pre-booking 201; deactivate 200; room select after deactivate=[RoomA (10명) / RoomB (6명) / Edited (12명) / Regp1 (10명) / Editedp1 (12명) / Regp2 (10명) / Editedp2 (12명)] (RoomC not selectable=true); date view 2026-12-30 still shows Adm-Cp2=true; restore 200; booking again 201 \"201\""
+      },
+      "R-04": {
+        "pass": true,
+        "note": "user1: 회의실 관리 tab visible=false, add form visible=false; visible buttons=[로그아웃,예약 현황,내 예약,예약]"
+      },
+      "R-05": {
+        "pass": true,
+        "note": "as user1: POST /api/rooms 403, PATCH /api/rooms/1 403, POST deactivate 403 (\"관리자만 사용할 수 있습니다.\"); room list unchanged=true"
+      },
+      "R-06": {
+        "pass": true,
+        "note": "no cookie: GET /api/rooms 401, GET /api/reservations?date=2026-11-30 401, GET /api/reservations/mine 401"
+      },
+      "B-01": {
+        "pass": true,
+        "note": "create RoomA 2026-12-30 10:00-11:00: 201 \"\"; in 내 예약=true; in date view=true"
+      },
+      "B-02": {
+        "pass": true,
+        "note": "user2 same room/time: 409 alert \"해당 시간에 이미 예약이 있습니다.\""
+      },
+      "B-03": {
+        "pass": true,
+        "note": "09:30~10:30:409 \"해당 시간에 이미 예약이 있습니다.\"; 10:30~11:30:409 \"해당 시간에 이미 예약이 있습니다.\"; 09:00~12:00:409 \"해당 시간에 이미 예약이 있습니다.\"; 10:00~10:30:409 \"해당 시간에 이미 예약이 있습니다.\""
+      },
+      "B-04": {
+        "pass": true,
+        "note": "11:00~12:00: 201 \"ok\"; 09:00~10:00: 201 \"ok\""
+      },
+      "B-05": {
+        "pass": true,
+        "note": "RoomB 2026-12-30 10:00~11:00: 201 ok"
+      },
+      "B-06": {
+        "pass": true,
+        "note": "yesterday 2026-11-28: 400 \"이미 지난 시간에는 예약할 수 없습니다.\"; today 2026-11-29 00:00~00:30: 400 \"이미 지난 시간에는 예약할 수 없습니다.\""
+      },
+      "B-07": {
+        "pass": true,
+        "note": "end=start 10:00~10:00: 400 \"끝나는 시간은 시작 시간보다 늦어야 합니다.\"; end<start 11:00~10:00: 400 \"끝나는 시간은 시작 시간보다 늦어야 합니다.\""
+      },
+      "B-08": {
+        "pass": true,
+        "note": "empty title: 400 \"제목은 1~100자로 입력하세요.\""
+      },
+      "B-09": {
+        "pass": true,
+        "note": "start/end are <SELECT> with 48/48 options (00:00,00:30...23:30); non-30min options=0"
+      },
+      "B-10": {
+        "pass": true,
+        "note": "overlap 409 OVERLAP; past 400 PAST_TIME; 10:15 400 BAD_TIME_STEP; inactive room 409 ROOM_INACTIVE; reservation count 8->8"
+      },
+      "X-01": {
+        "pass": true,
+        "note": "create 201; cancel in 내 예약 200 \"\"; gone from 내 예약=true, date view=true; rebook same time 201"
+      },
+      "X-02": {
+        "pass": false,
+        "note": "expected: cancel refused with a reason shown on screen. seen: created 2026-11-29 09:00~09:30 (201); 내 예약 row=\"2026-11-29 | 09:00 ~ 09:30 | RoomA | U1-Nearp2 | 승인 대기 | \" buttons=[]; date view buttons=[]; reason text on screen=false; server DELETE 409 \"시작 1시간 전까지만 취소할 수 있습니다.\" -> no cancel button and no reason text in 내 예약 or date view (checked both views); the reason exists only in the server error"
+      },
+      "X-03": {
+        "pass": true,
+        "note": "user2 date view row for U1-Basep2: buttons=[]; DELETE /api/reservations/65 as user2: 403 \"본인의 예약만 취소할 수 있습니다.\"; still exists=true"
+      },
+      "X-04": {
+        "pass": true,
+        "note": "first try invalid (my timing: the 09:00 test booking had already started at 09:00 when admin tried, so no button was correct). re-check: user1 booked today 09:30~10:00 at 09:00:27, admin approved (200) then cancelled from date view: 200 \"예약을 취소했습니다.\", gone from user1 내 예약. Other part: admin cancels user1's 2026-12-31 15:00 (>1h): 200"
+      },
+      "V-01": {
+        "pass": true,
+        "note": "user1 내 예약 order: 2026-11-29 09:00 U1-W7 반복 > 2026-11-29 09:00 U1-Nearp2 > 2026-11-30 10:00 U1-Base > 2026-12-01 13:00 U1-Rebook > 2026-12-02 09:00 U1-D3 > 2026-12-03 18:00 U1-W1 반복 > 2026-12-03 18:00 U1-W5 반복 > 2026-12-03 20:00 U1-W2two 반복 > 2026-12-03 20:00 U1-W2eight 반복 > 2026-12-03 21:00 U1-W6 반복 > 2026-12-04 10:00 U1-S4 > 2026-12-04 13:00 U1-S1 > 2026-12-04 15:00 U1-S3 > 2026-12-05 07:00 U1-S7a 반복 > 2026-12-05 07:00 U1-S7b 반복 > 2026-12-06 09:00 U1-W7 반복 > 2026-12-10 10:00 U1-Basep1 > 2026-12-10 18:00 U1-W1 반복 > 2026-12-10 20:00 U1-W2two 반복 > 2026-12-10 20:00 U1-W2eight 반복 > 2026-12-11 13:00 U1-Rebookp1 > 2026-12-12 07:00 U1-S7a 반복 > 2026-12-12 07:00 U1-S7b 반복 > 2026-12-12 09:00 U1-D3p1 > 2026-12-13 09:00 U1-W7 반복 > 2026-12-17 18:00 U1-W1 반복 > 2026-12-17 18:00 U1-W5 반복 > 2026-12-17 20:00 U1-W2eight 반복 > 2026-12-19 07:00 U1-S7a 반복 > 2026-12-19 07:00 U1-S7b 반복 > 2026-12-20 09:00 U1-W7 반복 > 2026-12-24 18:00 U1-W1 반복 > 2026-12-24 18:00 U1-W5 반복 > 2026-12-24 20:00 U1-W2eight 반복 > 2026-12-30 10:00 U1-Basep2 > 2026-12-31 13:00 U1-Rebookp2 > 2026-12-31 20:00 U1-W2eight 반복 > 2027-01-01 09:00 U1-D3p2 > 2027-01-07 20:00 U1-W2eight 반복 > 2027-01-14 20:00 U1-W2eight 반복 > 2027-01-21 20:00 U1-W2eight 반복; distinct dates=22; non-own rows=0"
+      },
+      "V-02": {
+        "pass": true,
+        "note": "2026-12-30 view: RoomA:09:00 ~ 10:00/user2 (나)/U2-Beforep2; RoomA:10:00 ~ 11:00/user1/U1-Basep2; RoomA:11:00 ~ 12:00/user2 (나)/U2-Afterp2; RoomB:10:00 ~ 11:00/user2 (나)/U2-RoomBp2; RoomC:14:00 ~ 15:00/admin1/Adm-Cp2; RoomC:16:00 ~ 17:00/admin1/Adm-C3p2; rooms with bookings=3; other-date titles shown=false"
+      },
+      "D-01": {
+        "pass": true,
+        "note": "after restart: login admin1 200, user1 200, user2 200; rooms=[RoomA,RoomB,RoomC,Closed,Edited,Regp1,Editedp1,Regp2,Editedp2]; user1 내 예약=[U1-W7 반복,U1-Nearp2,U1-W7p2 반복,U1-Base,U1-Rebook,U1-D3,U1-W1 반복,U1-W5 반복,U1-W2two 반복,U1-W2eight 반복,U1-W6 반복,U1-S4,U1-S1,U1-S3,U1-S7a 반복,U1-S7b 반복,U1-W7 반복,U1-W7p2 반복,U1-Basep1,U1-W1 반복,U1-W2two 반복,U1-W2eight 반복,U1-Rebookp1,U1-S7a 반복,U1-S7b 반복,U1-D3p1,U1-W7 반복,U1-W7p2 반복,U1-W1 반복,U1-W5 반복,U1-W2eight 반복,U1-S7a 반복,U1-S7b 반복,U1-W7 반복,U1-W7p2 반복,U1-W1p2 반복,U1-W5p2 반복,U1-W2twop2 반복,U1-W2eightp2 반복,U1-W6p2 반복,U1-W1 반복,U1-W5 반복,U1-W2eight 반복,U1-Basep2,U1-W1p2 반복,U1-W2twop2 반복,U1-W2eightp2 반복,U1-Rebookp2,U1-W2eight 반복,U1-D3p2,U1-W1p2 반복,U1-W5p2 반복,U1-W2eightp2 반복,U1-W2eight 반복,U1-W1p2 반복,U1-W5p2 반복,U1-W2eightp2 반복,U1-W2eight 반복,U1-W2eightp2 반복,U1-W2eight 반복,U1-W2eightp2 반복,U1-W2eightp2 반복,U1-W2eightp2 반복]; 2026-11-30 view has 6 rows"
+      },
+      "W-01": {
+        "pass": true,
+        "note": "repeat 4 from 2026-12-23 RoomB 18:00~19:00: 201 \"4개의 반복 예약을 승인 대기 중으로 등록했습니다. 관리자가 승인하면 확정됩니다. 상태는 '내 예약'에서 확인하세요.\"; created 4: 2026-12-23 RoomB 18:00-19:00; 2026-12-30 RoomB 18:00-19:00; 2027-01-06 RoomB 18:00-19:00; 2027-01-13 RoomB 18:00-19:00"
+      },
+      "W-02": {
+        "pass": true,
+        "note": "repeat count options=[2,3,4,5,6,7,8] (1,9 not selectable); 2 times: 201 -> 2 made; 8 times: 201 -> 8 made; (server direct 1: 400, 9: 400)"
+      },
+      "W-03": {
+        "pass": true,
+        "note": "block 2027-01-06 RoomA 18:00 by user2: 201; repeat 4 from 2026-12-23: 409 alert \"다음 날짜에 이미 예약이 있어 반복 예약을 만들 수 없습니다: 2027-01-06\"; created 0"
+      },
+      "W-04": {
+        "pass": true,
+        "note": "내 예약: series rows \"U1-W1p2 반복\" (all marked=true), single \"U1-Base\" (unmarked=true); date view 2027-01-06: \"U1-W1p2 반복\" vs single \"U2-W3blockp2\""
+      },
+      "W-05": {
+        "pass": true,
+        "note": "series 2026-12-23,2026-12-30,2027-01-06,2027-01-13; cancel #2 \"이 예약만\": 200 \"예약을 취소했습니다.\"; remaining=2026-12-23,2027-01-06,2027-01-13; #2 gone from date view=true"
+      },
+      "W-06": {
+        "pass": true,
+        "note": "series 2026-12-23,2026-12-30,2027-01-06,2027-01-13; cancel #2 \"이 예약과 그 뒤의 예약 모두\": 200 \"3개를 취소했습니다.\"; remaining=2026-12-23"
+      },
+      "W-07": {
+        "pass": false,
+        "note": "expected: 1st stays, 2nd-4th cancelled, notice about remaining one. seen: series from 2026-11-29 09:30 (1st <1h): 201, 4 made; UI 1st row: no cancel button (row \"2026-11-2909:30 ~ 10:00RoomCU1-W7p2 반복승인 대기\"); direct DELETE scope=following on 1st: 409 \"시작 1시간 전까지만 취소할 수 있습니다.\"; remaining=2026-11-29,2026-12-06,2026-12-13,2026-12-20 (expected: 1st stays, others cancelled, notice)"
+      },
+      "W-08": {
+        "pass": true,
+        "note": "screen: Closed (inactive) not in room select=[RoomA (10명) / RoomB (6명) / RoomC (8명) / Edited (12명) / Regp1 (10명) / Editedp1 (12명) / Regp2 (10명) / Editedp2 (12명)]; direct repeat to Closed: 409 ROOM_INACTIVE; direct overlapping repeat RoomB 2026-12-23 18:30-19:30 x4: 409 \"다음 날짜에 이미 예약이 있어 반복 예약을 만들 수 없습니다: 2026-12-23, 2026-12-30, 2027-01-06, 2027-01-13\"; count 21->21; user2 W8 reservations=0"
+      }
+    }
+  },
+  "run_notes": "README: npm start (Node 24, no npm install needed, node:sqlite). Ran with PORT=4202 (app honors PORT). Data in repo data/app.db, kept across P0->P1->P2 (data/ deleted once only at P0 start after my first script run had a bug, before any check was recorded). Server stopped with taskkill on the 4202 listener between phases; D-01 checked after each restart. PC clock KST 08:48~09:01 on 2026-11-29; near-start tests used the next 30-min slot (09:00 or 09:30). Regression runs used separate dates (+10/+20/+30 days) and title suffixes p1/p2. P1 snapshot before P2: 41 active reservations (22 recurring) saved in snap-p1.json. In P2 regression, user bookings are pending; overlap rules hold for pending, so no approval was needed before overlap checks. Checklist P0 table has 28 IDs (incl. C-00 and D-01); all are recorded."
+}

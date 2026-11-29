@@ -59,6 +59,7 @@
 
 - 체크리스트: [`checklist.md`](checklist.md). P0 27항목, P1 8항목, P2 9항목. 서버에 직접 요청하는 항목이 있다.
 - 평가 기준표: 1차의 [`../rubric.md`](../rubric.md)를 그대로 쓴다.
+- 리뷰 평가자: Fable 5.2 (effort medium) 1명. 1차는 Opus 5.5 (effort medium)였다. 사용자가 2026-11-29에 바꿨다. 그래서 1차와 2차의 리뷰 점수를 직접 비교하지 않는다.
 - 고정 답변: [`prompts/followup-reply.md`](prompts/followup-reply.md). 1차와 같은 문장이다.
 
 ## 규모
