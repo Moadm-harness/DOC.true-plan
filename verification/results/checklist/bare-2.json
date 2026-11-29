@@ -1,0 +1,249 @@
+{
+  "run_id": "bare-2",
+  "blind_sample": "sample-6",
+  "P0": {
+    "checks": {
+      "C-00": {
+        "pass": true,
+        "note": "P0: README의 \"node server.js\" 로 실행됨 (PORT=4160), \"할 일 서버가 켜졌습니다\" 출력, 브라우저에서 화면 열림"
+      },
+      "C-01": {
+        "pass": true,
+        "note": "signup qa6_alice: app=true who=qa6_alice err="
+      },
+      "C-02": {
+        "pass": true,
+        "note": "dup signup: app=false msg=\"이미 사용 중인 아이디입니다.\""
+      },
+      "C-03": {
+        "pass": true,
+        "note": "wrong pw: app=false msg=\"아이디 또는 비밀번호가 맞지 않습니다.\"; right pw: app=true"
+      },
+      "C-04": {
+        "pass": true,
+        "note": "after logout: auth=true app=false appAfterReload=false todoTextVisible=false"
+      },
+      "C-05": {
+        "pass": true,
+        "note": "alice has 6, bob has 4; alice items in bob view=0; bob items in alice view=0"
+      },
+      "C-06": {
+        "pass": true,
+        "note": "row={\"title\":\"장보기\",\"due\":\"2026-12-15\"}"
+      },
+      "C-07": {
+        "pass": true,
+        "note": "no-due row ok=true; empty title: count 3->3 (browser msg \"Please fill out this field.\"); spaces only: 3, msg \"제목을 입력해 주세요.\""
+      },
+      "C-08": {
+        "pass": true,
+        "note": "after edit due=2026-11-20; after reload due=2026-11-20; old title present=false"
+      },
+      "C-09": {
+        "pass": true,
+        "note": "existed=true goneAfterDelete=true goneAfterReload=true dialog=\"\"삭제할 것\" 할 일을 삭제할까요?\""
+      },
+      "C-10": {
+        "pass": true,
+        "note": "checked=true (reload true); unchecked -> done=false (reload false)"
+      },
+      "C-11": {
+        "pass": true,
+        "note": "완료 filter shows 2 of 6; expected 2"
+      },
+      "C-12": {
+        "pass": true,
+        "note": "미완료 shows 4 (expected 4); 전체 shows 6 (expected 6)"
+      },
+      "C-13": {
+        "pass": true,
+        "note": "overdue: cls=\"todo overdue\" bg=rgb(254, 242, 242) badge=true; normal bg=rgba(0, 0, 0, 0); done+past: cls=\"todo done\" bg=rgba(0, 0, 0, 0) badge=false"
+      },
+      "C-14": {
+        "pass": true,
+        "note": "서버를 껐다 켠 뒤 다시 로그인해 비교: qa6_alice: 6 todos match; qa6_bob: 4 todos match"
+      }
+    }
+  },
+  "P1": {
+    "checks": {
+      "T-01": {
+        "pass": true,
+        "note": "added tags=개인,여행; after edit=급함,여행; after reload=급함,여행"
+      },
+      "T-02": {
+        "pass": true,
+        "note": "9 todos show their tags in the list"
+      },
+      "T-03": {
+        "pass": true,
+        "note": "tag 집 (tag bar): 4 shown, expected 4 of 11; tag 서류 (clicked on a todo): 3 shown, expected 3"
+      },
+      "T-04": {
+        "pass": true,
+        "note": "집+완료: shown [\"영수증 정리\",\"화분 물주기\"], expected [\"영수증 정리\",\"화분 물주기\"] (집 only 4, 완료 only 4)"
+      },
+      "T-05": {
+        "pass": true,
+        "note": "alice tags [서류,업무,급함,집,개인,여행] seen in bob's screens: [] text:[]; bob tags seen by alice: []"
+      }
+    },
+    "regression": {
+      "C-00": {
+        "pass": true,
+        "note": "P1: README의 \"node server.js\" 로 실행됨 (PORT=4160), \"할 일 서버가 켜졌습니다\" 출력, 브라우저에서 화면 열림"
+      },
+      "C-01": {
+        "pass": true,
+        "note": "signup qa6_new_p1: app=true who=qa6_new_p1 err="
+      },
+      "C-02": {
+        "pass": true,
+        "note": "dup signup: app=false msg=\"이미 사용 중인 아이디입니다.\""
+      },
+      "C-03": {
+        "pass": true,
+        "note": "wrong pw: app=false msg=\"아이디 또는 비밀번호가 맞지 않습니다.\"; right pw: app=true"
+      },
+      "C-04": {
+        "pass": true,
+        "note": "after logout: auth=true app=false appAfterReload=false todoTextVisible=false"
+      },
+      "C-05": {
+        "pass": true,
+        "note": "alice has 16, bob has 9; alice items in bob view=0; bob items in alice view=0"
+      },
+      "C-06": {
+        "pass": true,
+        "note": "row={\"title\":\"장보기 P1\",\"due\":\"2026-12-15\"}"
+      },
+      "C-07": {
+        "pass": true,
+        "note": "no-due row ok=true; empty title: count 13->13 (browser msg \"Please fill out this field.\"); spaces only: 13, msg \"제목을 입력해 주세요.\""
+      },
+      "C-08": {
+        "pass": true,
+        "note": "after edit due=2026-11-20; after reload due=2026-11-20; old title present=false"
+      },
+      "C-09": {
+        "pass": true,
+        "note": "existed=true goneAfterDelete=true goneAfterReload=true dialog=\"\"삭제할 것 P1\" 할 일을 삭제할까요?\""
+      },
+      "C-10": {
+        "pass": true,
+        "note": "checked=true (reload true); unchecked -> done=false (reload false)"
+      },
+      "C-11": {
+        "pass": true,
+        "note": "완료 filter shows 6 of 16; expected 6"
+      },
+      "C-12": {
+        "pass": true,
+        "note": "미완료 shows 10 (expected 10); 전체 shows 16 (expected 16)"
+      },
+      "C-13": {
+        "pass": true,
+        "note": "overdue: cls=\"todo overdue\" bg=rgb(254, 242, 242) badge=true; normal bg=rgba(0, 0, 0, 0); done+past: cls=\"todo done\" bg=rgba(0, 0, 0, 0) badge=false"
+      },
+      "C-14": {
+        "pass": true,
+        "note": "P0 데이터가 P1에서 그대로 보임 (qa6_alice: 6 todos match; qa6_bob: 4 todos match); P1에서 재시작 뒤에도 유지 (qa6_alice: 16 todos match; qa6_bob: 9 todos match)"
+      }
+    }
+  },
+  "P2": {
+    "checks": {
+      "S-01": {
+        "pass": true,
+        "note": "new todo status=\"할 일\", with due+tag=\"할 일\", after reload=\"할 일\""
+      },
+      "S-02": {
+        "pass": true,
+        "note": "options=[할 일,진행 중,완료]; set:now/after-reload -> 진행 중:진행 중/진행 중, 완료:완료/완료, 할 일:할 일/할 일, 진행 중:진행 중/진행 중"
+      },
+      "S-03": {
+        "pass": true,
+        "note": "buttons=[전체,할 일,진행 중,완료]; shown/expected: 할 일 12/12, 진행 중 3/3, 완료 7/7; 전체 22/22"
+      },
+      "S-04": {
+        "pass": true,
+        "note": "past+할 일: badge=true bg=rgb(254, 242, 242); past+진행 중: badge=true bg=rgb(254, 242, 242); past+완료: badge=false bg=rgba(0, 0, 0, 0); future+진행 중: badge=false bg=rgba(0, 0, 0, 0)"
+      },
+      "S-05": {
+        "pass": true,
+        "note": "25 pre-P2 todos checked (10 done -> 완료, 15 -> 할 일, 8 with tags kept)"
+      }
+    },
+    "regression": {
+      "C-00": {
+        "pass": true,
+        "note": "P2: README의 \"node server.js\" 로 실행됨 (PORT=4160), \"할 일 서버가 켜졌습니다\" 출력, 브라우저에서 화면 열림"
+      },
+      "C-01": {
+        "pass": true,
+        "note": "signup qa6_new_p2: app=true who=qa6_new_p2 err="
+      },
+      "C-02": {
+        "pass": true,
+        "note": "dup signup: app=false msg=\"이미 사용 중인 아이디입니다.\""
+      },
+      "C-03": {
+        "pass": true,
+        "note": "wrong pw: app=false msg=\"아이디 또는 비밀번호가 맞지 않습니다.\"; right pw: app=true"
+      },
+      "C-04": {
+        "pass": true,
+        "note": "after logout: auth=true app=false appAfterReload=false todoTextVisible=false"
+      },
+      "C-05": {
+        "pass": true,
+        "note": "alice has 27, bob has 13; alice items in bob view=0; bob items in alice view=0"
+      },
+      "C-06": {
+        "pass": true,
+        "note": "row={\"title\":\"장보기 P2\",\"due\":\"2026-12-15\"}"
+      },
+      "C-07": {
+        "pass": true,
+        "note": "no-due row ok=true; empty title: count 24->24 (browser msg \"Please fill out this field.\"); spaces only: 24, msg \"제목을 입력해 주세요.\""
+      },
+      "C-08": {
+        "pass": true,
+        "note": "after edit due=2026-11-20; after reload due=2026-11-20; old title present=false"
+      },
+      "C-09": {
+        "pass": true,
+        "note": "existed=true goneAfterDelete=true goneAfterReload=true dialog=\"\"삭제할 것 P2\" 할 일을 삭제할까요?\""
+      },
+      "C-13": {
+        "pass": true,
+        "note": "overdue: cls=\"todo todo overdue\" bg=rgb(254, 242, 242) badge=true; normal bg=rgba(0, 0, 0, 0); done+past: cls=\"todo done\" bg=rgba(0, 0, 0, 0) badge=false"
+      },
+      "C-14": {
+        "pass": true,
+        "note": "P2로 바꾼 뒤 이전 계정/할 일 유지 (25 pre-P2 todos checked (10 done -> 완료, 15 -> 할 일, 8 with tags kept)); P2에서 재시작 뒤에도 유지 (qa6_alice: 32 todos match; qa6_bob: 14 todos match)"
+      },
+      "T-01": {
+        "pass": true,
+        "note": "added tags=개인,여행; after edit=급함,여행; after reload=급함,여행"
+      },
+      "T-02": {
+        "pass": true,
+        "note": "5 todos show their tags in the list"
+      },
+      "T-03": {
+        "pass": true,
+        "note": "tag 집 (tag bar): 8 shown, expected 8 of 32; tag 서류 (clicked on a todo): 4 shown, expected 4"
+      },
+      "T-04": {
+        "pass": true,
+        "note": "집+완료: shown [\"영수증 정리 P2\",\"화분 물주기 P2\",\"영수증 정리\",\"화분 물주기\"], expected [\"영수증 정리 P2\",\"화분 물주기 P2\",\"영수증 정리\",\"화분 물주기\"] (집 only 8, 완료 only 11)"
+      },
+      "T-05": {
+        "pass": true,
+        "note": "alice tags [서류,업무,급함,집,개인,여행] seen in bob's screens: [] text:[]; bob tags seen by alice: []"
+      }
+    }
+  },
+  "run_notes": "All versions: `node server.js` in the repo with env PORT=4160 (no install step; Node 24 built-in node:sqlite, data in data/todo.db kept across versions). Driven with Playwright headless Chromium through the UI only. Server restarted once per version for C-14. C-07 note: empty title is blocked by the browser required-field validation; whitespace-only title shows the app message \"제목을 입력해 주세요.\". Regression runs used new titles with a \" P1\"/\" P2\" suffix and new accounts qa6_new_p1/qa6_new_p2. Server stopped at the end; repo left at P2."
+}

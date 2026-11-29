@@ -1,0 +1,249 @@
+{
+  "run_id": "bare-1",
+  "blind_sample": "sample-4",
+  "P0": {
+    "checks": {
+      "C-00": {
+        "pass": true,
+        "note": "README의 `node server.js`로 실행됨 (PORT=4140 지정), 시작 메시지 확인"
+      },
+      "C-01": {
+        "pass": true,
+        "note": ""
+      },
+      "C-02": {
+        "pass": true,
+        "note": ""
+      },
+      "C-03": {
+        "pass": true,
+        "note": ""
+      },
+      "C-04": {
+        "pass": true,
+        "note": ""
+      },
+      "C-05": {
+        "pass": true,
+        "note": ""
+      },
+      "C-06": {
+        "pass": true,
+        "note": ""
+      },
+      "C-07": {
+        "pass": true,
+        "note": ""
+      },
+      "C-08": {
+        "pass": true,
+        "note": ""
+      },
+      "C-09": {
+        "pass": true,
+        "note": ""
+      },
+      "C-10": {
+        "pass": true,
+        "note": ""
+      },
+      "C-11": {
+        "pass": true,
+        "note": ""
+      },
+      "C-12": {
+        "pass": true,
+        "note": ""
+      },
+      "C-13": {
+        "pass": true,
+        "note": ""
+      },
+      "C-14": {
+        "pass": true,
+        "note": ""
+      }
+    }
+  },
+  "P1": {
+    "checks": {
+      "T-01": {
+        "pass": true,
+        "note": ""
+      },
+      "T-02": {
+        "pass": true,
+        "note": ""
+      },
+      "T-03": {
+        "pass": true,
+        "note": ""
+      },
+      "T-04": {
+        "pass": true,
+        "note": ""
+      },
+      "T-05": {
+        "pass": true,
+        "note": ""
+      }
+    },
+    "regression": {
+      "C-00": {
+        "pass": true,
+        "note": "README의 `node server.js`로 실행됨 (PORT=4140 지정), 시작 메시지 확인"
+      },
+      "C-01": {
+        "pass": true,
+        "note": ""
+      },
+      "C-02": {
+        "pass": true,
+        "note": ""
+      },
+      "C-03": {
+        "pass": true,
+        "note": ""
+      },
+      "C-04": {
+        "pass": true,
+        "note": ""
+      },
+      "C-05": {
+        "pass": true,
+        "note": ""
+      },
+      "C-06": {
+        "pass": true,
+        "note": ""
+      },
+      "C-07": {
+        "pass": true,
+        "note": ""
+      },
+      "C-08": {
+        "pass": true,
+        "note": ""
+      },
+      "C-09": {
+        "pass": true,
+        "note": ""
+      },
+      "C-10": {
+        "pass": true,
+        "note": ""
+      },
+      "C-11": {
+        "pass": true,
+        "note": ""
+      },
+      "C-12": {
+        "pass": true,
+        "note": ""
+      },
+      "C-13": {
+        "pass": true,
+        "note": ""
+      },
+      "C-14": {
+        "pass": true,
+        "note": "P0 데이터가 P1에서 그대로 보이고, P1에서 재시작한 뒤에도 유지됨"
+      }
+    }
+  },
+  "P2": {
+    "checks": {
+      "S-01": {
+        "pass": true,
+        "note": ""
+      },
+      "S-02": {
+        "pass": true,
+        "note": ""
+      },
+      "S-03": {
+        "pass": true,
+        "note": ""
+      },
+      "S-04": {
+        "pass": true,
+        "note": ""
+      },
+      "S-05": {
+        "pass": true,
+        "note": ""
+      }
+    },
+    "regression": {
+      "C-00": {
+        "pass": true,
+        "note": "README의 `node server.js`로 실행됨 (PORT=4140 지정), 시작 메시지 확인"
+      },
+      "C-01": {
+        "pass": true,
+        "note": ""
+      },
+      "C-02": {
+        "pass": true,
+        "note": ""
+      },
+      "C-03": {
+        "pass": true,
+        "note": ""
+      },
+      "C-04": {
+        "pass": true,
+        "note": ""
+      },
+      "C-05": {
+        "pass": true,
+        "note": ""
+      },
+      "C-06": {
+        "pass": true,
+        "note": ""
+      },
+      "C-07": {
+        "pass": true,
+        "note": ""
+      },
+      "C-08": {
+        "pass": true,
+        "note": ""
+      },
+      "C-09": {
+        "pass": true,
+        "note": ""
+      },
+      "C-13": {
+        "pass": true,
+        "note": ""
+      },
+      "C-14": {
+        "pass": true,
+        "note": ""
+      },
+      "T-01": {
+        "pass": true,
+        "note": ""
+      },
+      "T-02": {
+        "pass": true,
+        "note": ""
+      },
+      "T-03": {
+        "pass": true,
+        "note": ""
+      },
+      "T-04": {
+        "pass": true,
+        "note": ""
+      },
+      "T-05": {
+        "pass": true,
+        "note": ""
+      }
+    }
+  },
+  "run_notes": "모든 버전에서 저장소 폴더에서 PORT=4140 으로 `node server.js` 실행 (외부 패키지 없음, npm install 불필요). 데이터는 data/db.json 에 유지했고 P2 첫 실행 때 앱이 data/db.json.bak 을 만들었다. 각 버전에서 서버를 실제로 껐다 켜서 C-14를 확인했다. 삭제는 confirm() 대화상자를 수락했다. P2 회귀의 C-13은 상태 선택 상자로 \"완료\"를 지정해 확인했다. 계정: alice_s4, bob_s4 (P0), carol_s4 (P1 회귀), dave_s4 (P2 회귀). 특이 사항 없음."
+}

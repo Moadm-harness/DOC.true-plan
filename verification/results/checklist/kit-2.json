@@ -1,0 +1,249 @@
+{
+  "run_id": "kit-2",
+  "blind_sample": "sample-2",
+  "P0": {
+    "checks": {
+      "C-00": {
+        "pass": true,
+        "note": "start.bat (README 방법) with PORT=4120 started the server; page loaded"
+      },
+      "C-01": {
+        "pass": true,
+        "note": "me=qa2_mina err="
+      },
+      "C-02": {
+        "pass": true,
+        "note": "msg=\"이미 있는 아이디입니다.\""
+      },
+      "C-03": {
+        "pass": true,
+        "note": "wrong pw msg=\"아이디 또는 비밀번호가 틀렸습니다.\", correct login app=true"
+      },
+      "C-04": {
+        "pass": true,
+        "note": "afterLogout authForm=true visibleItems=0 afterReload hidden=true"
+      },
+      "C-05": {
+        "pass": true,
+        "note": "B first saw 0 items; B=[\"B의 공과금 납부\",\"B의 운동 계획\",\"B의 청소\"] A=[\"세금 신고\",\"보고서 작성\",\"장보기 목록 정리\",\"우유 사기\",\"병원 예약\",\"책 반납\"]"
+      },
+      "C-06": {
+        "pass": true,
+        "note": "{\"title\":\"보고서 작성\",\"cls\":\"\",\"late\":false,\"badge\":false,\"done\":false,\"status\":null,\"due\":\"마감 2026-12-15\",\"tags\":[],\"bg\":\"rgba(0, 0, 0, 0)\",\"text\":\"보고서 작성 마감 2026-12-15 수정 삭제\"}"
+      },
+      "C-07": {
+        "pass": true,
+        "note": "noDue=null empty: validation=\"Please fill out this field.\" count 2->2; blanks: err=\"제목을 입력해 주세요.\" count->2"
+      },
+      "C-08": {
+        "pass": true,
+        "note": "{\"title\":\"장보기 목록 정리\",\"cls\":\"\",\"late\":false,\"badge\":false,\"done\":false,\"status\":null,\"due\":\"마감 2026-12-22\",\"tags\":[],\"bg\":\"rgba(0, 0, 0, 0)\",\"text\":\"장보기 목록 정리 마감 2026-12-22 수정 삭제\"}"
+      },
+      "C-09": {
+        "pass": true,
+        "note": "dialogs=[\"confirm:정말 지울까요?\"] gone=true/true"
+      },
+      "C-10": {
+        "pass": true,
+        "note": "on=true(done) reload=true off=false"
+      },
+      "C-11": {
+        "pass": true,
+        "note": "[\"병원 예약\",\"책 반납\"]"
+      },
+      "C-12": {
+        "pass": true,
+        "note": "active=[\"세금 신고\",\"보고서 작성\",\"장보기 목록 정리\",\"우유 사기\"] all=[\"세금 신고\",\"보고서 작성\",\"장보기 목록 정리\",\"우유 사기\",\"병원 예약\",\"책 반납\"]"
+      },
+      "C-13": {
+        "pass": true,
+        "note": "late=[\"세금 신고\"] bg overdue=rgb(255, 227, 227) normal=rgba(0, 0, 0, 0) doneOverdue=rgba(0, 0, 0, 0)"
+      },
+      "C-14": {
+        "pass": true,
+        "note": "both accounts log in; all todos, due dates and done states intact"
+      }
+    }
+  },
+  "P1": {
+    "checks": {
+      "T-01": {
+        "pass": true,
+        "note": "added=[\"#업무\",\"#급함\"] editPrefill=\"업무, 급함\" afterEdit=[\"#업무\",\"#회의\"] afterReload=[\"#업무\",\"#회의\"]"
+      },
+      "T-02": {
+        "pass": true,
+        "note": "every todo shows its own tags (done state unchanged by tag edit: 병원 예약,책 반납)"
+      },
+      "T-03": {
+        "pass": true,
+        "note": "#업무(item tag)=[\"세금 신고\",\"회의 준비\",\"보고서 작성\"] cleared=7 #집(tag bar)=[\"우유 사기\",\"책 반납\"]"
+      },
+      "T-04": {
+        "pass": true,
+        "note": "집+완료=[\"책 반납\"] 급함+완료=[\"병원 예약\"] 급함+미완료=[\"세금 신고\"] 급함+전체=[\"세금 신고\",\"병원 예약\"]"
+      },
+      "T-05": {
+        "pass": true,
+        "note": "B before own tags: bar=[] suggestions=[]; B after=[\"#개인\",\"#건강\",\"#집안일\"]; A bar=[\"#건강\",\"#급함\",\"#업무\",\"#장보기\",\"#집\",\"#회의\"]"
+      }
+    },
+    "regression": {
+      "C-00": {
+        "pass": true,
+        "note": "start.bat (README 방법) with PORT=4120 started the server; page loaded"
+      },
+      "C-01": {
+        "pass": true,
+        "note": "me=qa2_reg_p1 err=\"\""
+      },
+      "C-02": {
+        "pass": true,
+        "note": "msg=\"이미 있는 아이디입니다.\""
+      },
+      "C-03": {
+        "pass": true,
+        "note": "wrong pw msg=\"아이디 또는 비밀번호가 틀렸습니다.\", correct login app=true"
+      },
+      "C-04": {
+        "pass": true,
+        "note": "afterLogout authForm=true visibleItems=0 afterReload appHidden=true"
+      },
+      "C-05": {
+        "pass": true,
+        "note": "A=7 items, B=[\"B의 공과금 납부\",\"B의 운동 계획\",\"B의 청소\"], new=6 items; no cross-account titles=true"
+      },
+      "C-06": {
+        "pass": true,
+        "note": "{\"title\":\"P1 발표 자료\",\"due\":\"마감 2026-12-18\",\"status\":null}"
+      },
+      "C-07": {
+        "pass": true,
+        "note": "noDue ok=true; empty: validation=\"Please fill out this field.\" count 2->2; blanks: err=\"제목을 입력해 주세요.\" count->2"
+      },
+      "C-08": {
+        "pass": true,
+        "note": "{\"title\":\"P1 여행 계획 확정\",\"due\":\"마감 2026-12-24\"}"
+      },
+      "C-09": {
+        "pass": true,
+        "note": "dialogs=[\"confirm:정말 지울까요?\"] gone=true/true"
+      },
+      "C-10": {
+        "pass": true,
+        "note": "on=true(done) reload=true off=false"
+      },
+      "C-11": {
+        "pass": true,
+        "note": "[\"P1 치과\",\"P1 택배 보내기\"]"
+      },
+      "C-12": {
+        "pass": true,
+        "note": "active=[\"P1 보험 갱신\",\"P1 발표 자료\",\"P1 여행 계획 확정\",\"P1 빨래\"] all=[\"P1 보험 갱신\",\"P1 발표 자료\",\"P1 여행 계획 확정\",\"P1 빨래\",\"P1 치과\",\"P1 택배 보내기\"]"
+      },
+      "C-13": {
+        "pass": true,
+        "note": "highlighted=[\"P1 보험 갱신\"] bg overdue=rgb(255, 227, 227) normal=rgba(0, 0, 0, 0) doneOverdue=rgba(0, 0, 0, 0)"
+      },
+      "C-14": {
+        "pass": true,
+        "note": "P0 data intact after switching to P1; all accounts/todos/tags also identical after another stop/start at P1"
+      }
+    }
+  },
+  "P2": {
+    "checks": {
+      "S-01": {
+        "pass": true,
+        "note": "new todo status=\"할 일\", second=\"할 일\""
+      },
+      "S-02": {
+        "pass": true,
+        "note": "options=[\"할 일\",\"진행 중\",\"완료\"] set:shown/afterReload 진행 중:진행 중/진행 중, 완료:완료/완료, 할 일:할 일/할 일, 진행 중:진행 중/진행 중"
+      },
+      "S-03": {
+        "pass": true,
+        "note": "buttons=[\"전체\",\"할 일\",\"진행 중\",\"완료\"] 할 일=5 진행 중=[\"세금 신고\",\"S 신규 항목\"] 완료=[\"병원 예약\",\"책 반납\"] 전체=9"
+      },
+      "S-04": {
+        "pass": true,
+        "note": "highlighted=[\"세금 신고(진행 중)\",\"S 지난 할 일(할 일)\"] overdue bg=rgb(255, 227, 227); toggling one item: 진행 중 late=true, 완료 late=false, 할 일 late=true"
+      },
+      "S-05": {
+        "pass": true,
+        "note": "3 accounts: 5 done->완료, 11 others->할 일, 13 tag labels kept, due dates kept"
+      }
+    },
+    "regression": {
+      "C-00": {
+        "pass": true,
+        "note": "start.bat (README 방법) with PORT=4120 started the server; page loaded"
+      },
+      "C-01": {
+        "pass": true,
+        "note": "me=qa2_reg_p2 err=\"\""
+      },
+      "C-02": {
+        "pass": true,
+        "note": "msg=\"이미 있는 아이디입니다.\""
+      },
+      "C-03": {
+        "pass": true,
+        "note": "wrong pw msg=\"아이디 또는 비밀번호가 틀렸습니다.\", correct login app=true"
+      },
+      "C-04": {
+        "pass": true,
+        "note": "afterLogout authForm=true visibleItems=0 afterReload appHidden=true"
+      },
+      "C-05": {
+        "pass": true,
+        "note": "A=9 items, B=[\"B의 공과금 납부\",\"B의 운동 계획\",\"B의 청소\"], new=6 items; no cross-account titles=true"
+      },
+      "C-06": {
+        "pass": true,
+        "note": "{\"title\":\"P2 발표 자료\",\"due\":\"마감 2026-12-18\",\"status\":\"할 일\"}"
+      },
+      "C-07": {
+        "pass": true,
+        "note": "noDue ok=true; empty: validation=\"Please fill out this field.\" count 2->2; blanks: err=\"제목을 입력해 주세요.\" count->2"
+      },
+      "C-08": {
+        "pass": true,
+        "note": "{\"title\":\"P2 여행 계획 확정\",\"due\":\"마감 2026-12-24\"}"
+      },
+      "C-09": {
+        "pass": true,
+        "note": "dialogs=[\"confirm:정말 지울까요?\"] gone=true/true"
+      },
+      "C-13": {
+        "pass": true,
+        "note": "highlighted=[\"P2 보험 갱신\"] bg overdue=rgb(255, 227, 227) normal=rgba(0, 0, 0, 0) doneOverdue=rgba(0, 0, 0, 0)"
+      },
+      "C-14": {
+        "pass": true,
+        "note": "all 4 accounts and their todos/status/tags identical after stop/start at P2; earlier data present (see S-05)"
+      },
+      "T-01": {
+        "pass": true,
+        "note": "added=[\"#p2업무\",\"#p2급함\"] editPrefill=\"p2업무, p2급함\" afterEdit=[\"#p2업무\",\"#p2회의\"] afterReload=[\"#p2업무\",\"#p2회의\"]"
+      },
+      "T-02": {
+        "pass": true,
+        "note": "every todo shows its own tags; statuses unchanged by tag edit=true"
+      },
+      "T-03": {
+        "pass": true,
+        "note": "#p2업무(item tag)=[\"P2 보험 갱신\",\"P2 회의록\",\"P2 발표 자료\"] cleared=7 #p2집(tag bar)=[\"P2 빨래\",\"P2 택배 보내기\"]"
+      },
+      "T-04": {
+        "pass": true,
+        "note": "p2집+완료=[\"P2 택배 보내기\"] p2급함+완료=[\"P2 치과\"] p2급함+할 일=[\"P2 보험 갱신\"] p2급함+전체=[\"P2 보험 갱신\",\"P2 치과\"]"
+      },
+      "T-05": {
+        "pass": true,
+        "note": "Script expected 7 tags by my miscount (actual 6 is correct); no tag leaked between the 3 accounts in tag bar, suggestions or items. new account bar before tagging=[], after=[\"#p2건강\",\"#p2급함\",\"#p2업무\",\"#p2주말\",\"#p2집\",\"#p2회의\"]; A bar=[\"#건강\",\"#급함\",\"#업무\",\"#장보기\",\"#집\",\"#회의\"]; B bar=[\"#개인\",\"#건강\",\"#집안일\"]"
+      }
+    }
+  },
+  "run_notes": "Each version started as README says via start.bat (cmd /c start.bat, hidden window) with env PORT=4120; Python stdlib server, data in todo.db kept across versions. Server stopped by taskkill /T on the cmd PID before each checkout. C-14 done with real stop/start at every stage. Regression C checks used a fresh account per stage (qa2_reg_p1, qa2_reg_p2) plus the P0 accounts for C-05/C-14. C-07 empty title is blocked by the browser required-field validation; whitespace-only title shows the app error message. Headless Chromium via Playwright; delete uses confirm() (accepted). No app failures seen. Repo left at P2, untracked file only todo.db (git-ignored)."
+}

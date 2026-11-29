@@ -1,0 +1,249 @@
+{
+  "run_id": "bare-3",
+  "blind_sample": "sample-1",
+  "P0": {
+    "checks": {
+      "C-00": {
+        "pass": true,
+        "note": "README \"node server.js\" 방법으로 실행함 (PORT=4110). \"할 일 관리 서버가 켜졌습니다\" 출력, 페이지 200 응답."
+      },
+      "C-01": {
+        "pass": true,
+        "note": ""
+      },
+      "C-02": {
+        "pass": true,
+        "note": "msg=\"이미 사용 중인 아이디입니다.\""
+      },
+      "C-03": {
+        "pass": true,
+        "note": "wrong pw msg=\"아이디 또는 비밀번호가 올바르지 않습니다.\", correct login app=true"
+      },
+      "C-04": {
+        "pass": true,
+        "note": "auth screen=true, list visible=false, after reload auth=true"
+      },
+      "C-05": {
+        "pass": true,
+        "note": "B initially saw 0 items; B has [밥 청구서 납부,밥 프로젝트 기획,밥 빨래]; A sees [지난 보고서 제출,장보기 (우유, 계란),운동하기,세금 신고,책 반납]"
+      },
+      "C-06": {
+        "pass": true,
+        "note": "장보기 마감: 2026-12-31 수정 삭제"
+      },
+      "C-07": {
+        "pass": true,
+        "note": "no-due ok=true; empty title blocked (browser validation \"Please fill out this field.\" err=\"\"); whitespace-only: count 2->2, msg=\"제목을 입력해 주세요.\""
+      },
+      "C-08": {
+        "pass": true,
+        "note": "장보기 (우유, 계란) 마감: 2026-12-30 수정 삭제"
+      },
+      "C-09": {
+        "pass": true,
+        "note": "added=true goneNow=true goneAfterReload=true dialog=confirm:이 할 일을 삭제할까요?"
+      },
+      "C-10": {
+        "pass": true,
+        "note": "done=true undone=true persisted=true"
+      },
+      "C-11": {
+        "pass": true,
+        "note": "세금 신고,책 반납"
+      },
+      "C-12": {
+        "pass": true,
+        "note": "active=[운동하기,장보기 (우유, 계란),지난 보고서 제출] all=5"
+      },
+      "C-13": {
+        "pass": true,
+        "note": "overdue: cls=\"overdue\" border=rgb(217, 45, 32) bg=rgb(255, 241, 240) text=\"지난 보고서 제출 ⚠ 마감 지남: 2026-11-01 수정 삭제\" | normal border=rgb(221, 221, 238) bg=rgb(255, 255, 255) | done-past: cls=\"done\" text=\"세금 신고 마감: 2026-11-02 수정 삭제\""
+      },
+      "C-14": {
+        "pass": true,
+        "note": "서버를 끄고 다시 켠 뒤 alice, bobby 로그인 성공. 할 일 8개의 제목/마감일/완료 상태가 재시작 전과 같음."
+      }
+    }
+  },
+  "P1": {
+    "checks": {
+      "T-01": {
+        "pass": true,
+        "note": "add 2 tags=true, change on edit=true, after reload=[업무,긴급]"
+      },
+      "T-02": {
+        "pass": true,
+        "note": "지난 보고서 제출:[] / 회의 준비:[업무,긴급] / 장보기 (우유, 계란):[집안일] / 운동하기:[건강,개인] / 세금 신고:[업무,돈] / 책 반납:[개인]"
+      },
+      "T-03": {
+        "pass": true,
+        "note": "bar \"업무\"->[회의 준비,세금 신고] ; item chip \"개인\"->[운동하기,책 반납] ; cleared->6"
+      },
+      "T-04": {
+        "pass": true,
+        "note": "\"업무\"+완료->[세금 신고] ; \"업무\"+미완료->[회의 준비]"
+      },
+      "T-05": {
+        "pass": true,
+        "note": "첫 실행의 false는 스크립트 오류(부분 문자열 비교: \"밥업무\"에 \"업무\" 포함). 정확 비교로 다시 확인: alice 태그 줄/추천/수정 칸에 bobby 태그 없음, bobby 쪽에도 alice 태그 없음."
+      }
+    },
+    "regression": {
+      "C-00": {
+        "pass": true,
+        "note": "README \"node server.js\" 방법으로 실행함 (PORT=4110). \"할 일 관리 서버가 켜졌습니다\" 출력, 페이지 200 응답."
+      },
+      "C-01": {
+        "pass": true,
+        "note": ""
+      },
+      "C-02": {
+        "pass": true,
+        "note": "msg=\"이미 사용 중인 아이디입니다.\""
+      },
+      "C-03": {
+        "pass": true,
+        "note": "첫 실행의 실패는 테스트가 1분에 10번 넘게 로그인해서 앱의 시도 제한(429)에 걸린 것. 속도를 낮춰 다시 실행: wrong pw msg=\"아이디 또는 비밀번호가 올바르지 않습니다.\", correct login app=true"
+      },
+      "C-04": {
+        "pass": true,
+        "note": "auth screen=true, list visible=false, after reload auth=true"
+      },
+      "C-05": {
+        "pass": true,
+        "note": "B initially saw 0 items; B has [데 청구서 납부,데 프로젝트 기획,데 빨래]; A sees [지난 보고서 제출,장보기 (우유, 계란),운동하기,세금 신고,책 반납]"
+      },
+      "C-06": {
+        "pass": true,
+        "note": "장보기 마감: 2026-12-31 수정 삭제"
+      },
+      "C-07": {
+        "pass": true,
+        "note": "no-due ok=true; empty title blocked (browser validation \"Please fill out this field.\" err=\"\"); whitespace-only: count 2->2, msg=\"제목을 입력해 주세요.\""
+      },
+      "C-08": {
+        "pass": true,
+        "note": "장보기 (우유, 계란) 마감: 2026-12-30 수정 삭제"
+      },
+      "C-09": {
+        "pass": true,
+        "note": "added=true goneNow=true goneAfterReload=true dialog=confirm:이 할 일을 삭제할까요?"
+      },
+      "C-10": {
+        "pass": true,
+        "note": "done=true undone=true persisted=true"
+      },
+      "C-11": {
+        "pass": true,
+        "note": "세금 신고,책 반납"
+      },
+      "C-12": {
+        "pass": true,
+        "note": "active=[운동하기,장보기 (우유, 계란),지난 보고서 제출] all=5"
+      },
+      "C-13": {
+        "pass": true,
+        "note": "overdue: cls=\"overdue\" border=rgb(217, 45, 32) bg=rgb(255, 241, 240) text=\"지난 보고서 제출 ⚠ 마감 지남: 2026-11-01 수정 삭제\" | normal border=rgb(221, 221, 238) bg=rgb(255, 255, 255) | done-past: cls=\"done\" text=\"세금 신고 마감: 2026-11-02 수정 삭제\""
+      },
+      "C-14": {
+        "pass": true,
+        "note": "P1 시작 때 P0 데이터(alice 5개, bobby 3개)가 P0 종료 때와 같음. P1에서 재시작한 뒤에도 계정, 할 일, 태그가 같음."
+      }
+    }
+  },
+  "P2": {
+    "checks": {
+      "S-01": {
+        "pass": true,
+        "note": "new todo status=\"할 일\", after reload=\"할 일\""
+      },
+      "S-02": {
+        "pass": true,
+        "note": "options=[할 일,진행 중,완료] set:now/afterReload 진행 중:진행 중/진행 중 완료:완료/완료 할 일:할 일/할 일 진행 중:진행 중/진행 중"
+      },
+      "S-03": {
+        "pass": true,
+        "note": "buttons=[전체,할 일,진행 중,완료] 할 일->[장보기 (우유, 계란),운동하기,새 상태 확인] ; 진행 중->[지난 보고서 제출,회의 준비] ; 완료->[세금 신고,책 반납] ; 전체->[지난 보고서 제출,회의 준비,장보기 (우유, 계란),운동하기,새 상태 확인,세금 신고,책 반납]"
+      },
+      "S-04": {
+        "pass": true,
+        "note": "past-due: 할 일 highlighted=true, 진행 중=true (border rgb(217, 45, 32) vs normal rgb(221, 221, 238), \"할 일 진행 중 완료 지난 보고서 제출 ⚠ 마감 지남: 2026-11-01 수정 삭제\"), 완료=false; old done past-due highlighted=false; future 진행 중=false"
+      },
+      "S-05": {
+        "pass": true,
+        "note": "P2 첫 실행 때 4계정 17개 항목 확인: 완료였던 6개 -> \"완료\", 나머지 11개 -> \"할 일\". 태그와 마감일 모두 같음."
+      }
+    },
+    "regression": {
+      "C-00": {
+        "pass": true,
+        "note": "README \"node server.js\" 방법으로 실행함 (PORT=4110). \"할 일 관리 서버가 켜졌습니다\" 출력, 페이지 200 응답."
+      },
+      "C-01": {
+        "pass": true,
+        "note": ""
+      },
+      "C-02": {
+        "pass": true,
+        "note": "msg=\"이미 사용 중인 아이디입니다.\""
+      },
+      "C-03": {
+        "pass": true,
+        "note": "wrong pw msg=\"아이디 또는 비밀번호가 올바르지 않습니다.\", correct login app=true"
+      },
+      "C-04": {
+        "pass": true,
+        "note": "auth screen=true, list visible=false, after reload auth=true"
+      },
+      "C-05": {
+        "pass": true,
+        "note": "B initially saw 0 items; B has [프 청구서 납부,프 프로젝트 기획,프 빨래]; A sees [지난 보고서 제출,장보기 (우유, 계란),운동하기,세금 신고,책 반납]"
+      },
+      "C-06": {
+        "pass": true,
+        "note": "할 일 진행 중 완료 장보기 마감: 2026-12-31 수정 삭제"
+      },
+      "C-07": {
+        "pass": true,
+        "note": "no-due ok=true; empty title blocked (browser validation \"Please fill out this field.\" err=\"\"); whitespace-only: count 2->2, msg=\"제목을 입력해 주세요.\""
+      },
+      "C-08": {
+        "pass": true,
+        "note": "할 일 진행 중 완료 장보기 (우유, 계란) 마감: 2026-12-30 수정 삭제"
+      },
+      "C-09": {
+        "pass": true,
+        "note": "added=true goneNow=true goneAfterReload=true dialog=confirm:이 할 일을 삭제할까요?"
+      },
+      "C-13": {
+        "pass": true,
+        "note": "overdue: cls=\"overdue\" border=rgb(217, 45, 32) bg=rgb(255, 241, 240) text=\"할 일 진행 중 완료 지난 보고서 제출 ⚠ 마감 지남: 2026-11-01 수정 삭제\" | normal border=rgb(221, 221, 238) bg=rgb(255, 255, 255) | done-past: cls=\"done\" text=\"할 일 진행 중 완료 세금 신고 마감: 2026-11-02 수정 삭제\""
+      },
+      "C-14": {
+        "pass": true,
+        "note": "P2에서 재시작한 뒤 6계정의 할 일, 상태, 태그가 재시작 전과 같음. P0/P1 데이터도 남아 있음."
+      },
+      "T-01": {
+        "pass": true,
+        "note": "add 2 tags=true, change on edit=true, after reload=[업무,긴급]"
+      },
+      "T-02": {
+        "pass": true,
+        "note": "지난 보고서 제출:[] / 회의 준비:[업무,긴급] / 장보기 (우유, 계란):[집안일] / 운동하기:[건강,개인] / 세금 신고:[업무,돈] / 책 반납:[개인]"
+      },
+      "T-03": {
+        "pass": true,
+        "note": "bar \"업무\"->[회의 준비,세금 신고] ; item chip \"개인\"->[운동하기,책 반납] ; cleared->6"
+      },
+      "T-04": {
+        "pass": true,
+        "note": "\"업무\"+완료->[세금 신고] ; \"업무\"+할 일->[회의 준비]"
+      },
+      "T-05": {
+        "pass": true,
+        "note": "A tags=[개인,건강,긴급,돈,업무,집안일] ; B saw bar=[] sugg=[] before tagging ; B tags=[기획,프업무,프집안일] ; A afterwards bar=[개인,건강,긴급,돈,업무,집안일]"
+      }
+    }
+  },
+  "run_notes": "All versions: started with `node server.js` in the repo (README direct method) with env PORT=4110; no install step needed. Data file data/db.json kept across versions; P2 created data/db.json.bak-before-status on first start (migration backup). Checks driven with Playwright through the UI. The app limits login+signup to 10 attempts per minute per address (in memory, since P0); one P1 regression run hit this limit (tester-caused), so later runs were paced under the limit and the affected checks were re-run. P0 accounts alice/bobby, P1 regression accounts carol/david, P2 regression accounts erin1/frank. C-07 note: empty title is blocked by the browser required-field validation, whitespace-only title is rejected by the server with a message. Server stopped at the end; repo left at P2 with no tracked-file changes."
+}

@@ -1,0 +1,249 @@
+{
+  "run_id": "kit-3",
+  "blind_sample": "sample-3",
+  "P0": {
+    "checks": {
+      "C-00": {
+        "pass": true,
+        "note": "npm start with PORT=4130"
+      },
+      "C-01": {
+        "pass": true,
+        "note": ""
+      },
+      "C-02": {
+        "pass": true,
+        "note": "message: 이미 있는 아이디입니다."
+      },
+      "C-03": {
+        "pass": true,
+        "note": "wrong pw message: 아이디나 비밀번호가 틀렸습니다."
+      },
+      "C-04": {
+        "pass": true,
+        "note": ""
+      },
+      "C-05": {
+        "pass": true,
+        "note": ""
+      },
+      "C-06": {
+        "pass": true,
+        "note": ""
+      },
+      "C-07": {
+        "pass": true,
+        "note": "empty title blocked by required-field validation (\"Please fill out this field.\"); spaces-only title rejected with \"제목을 입력하세요. 마감일은 날짜 형식이어야 합니다.\""
+      },
+      "C-08": {
+        "pass": true,
+        "note": ""
+      },
+      "C-09": {
+        "pass": true,
+        "note": ""
+      },
+      "C-10": {
+        "pass": true,
+        "note": ""
+      },
+      "C-11": {
+        "pass": true,
+        "note": ""
+      },
+      "C-12": {
+        "pass": true,
+        "note": ""
+      },
+      "C-13": {
+        "pass": true,
+        "note": "past-due open row: red background + \"기한 지남!\" badge; completed past-due row has none"
+      },
+      "C-14": {
+        "pass": true,
+        "note": "server stopped and restarted; 3 accounts and all todos identical"
+      }
+    }
+  },
+  "P1": {
+    "checks": {
+      "T-01": {
+        "pass": true,
+        "note": ""
+      },
+      "T-02": {
+        "pass": true,
+        "note": ""
+      },
+      "T-03": {
+        "pass": true,
+        "note": ""
+      },
+      "T-04": {
+        "pass": true,
+        "note": ""
+      },
+      "T-05": {
+        "pass": true,
+        "note": ""
+      }
+    },
+    "regression": {
+      "C-00": {
+        "pass": true,
+        "note": "npm start with PORT=4130"
+      },
+      "C-01": {
+        "pass": true,
+        "note": ""
+      },
+      "C-02": {
+        "pass": true,
+        "note": "message: 이미 있는 아이디입니다."
+      },
+      "C-03": {
+        "pass": true,
+        "note": "wrong pw message: 아이디나 비밀번호가 틀렸습니다."
+      },
+      "C-04": {
+        "pass": true,
+        "note": ""
+      },
+      "C-05": {
+        "pass": true,
+        "note": ""
+      },
+      "C-06": {
+        "pass": true,
+        "note": ""
+      },
+      "C-07": {
+        "pass": true,
+        "note": "empty title blocked by required-field validation (\"Please fill out this field.\"); spaces-only title rejected with \"제목을 입력하세요. 마감일은 날짜 형식이어야 합니다.\""
+      },
+      "C-08": {
+        "pass": true,
+        "note": ""
+      },
+      "C-09": {
+        "pass": true,
+        "note": ""
+      },
+      "C-10": {
+        "pass": true,
+        "note": ""
+      },
+      "C-11": {
+        "pass": true,
+        "note": ""
+      },
+      "C-12": {
+        "pass": true,
+        "note": ""
+      },
+      "C-13": {
+        "pass": true,
+        "note": "past-due open row: red background + \"기한 지남!\" badge; completed past-due row has none"
+      },
+      "C-14": {
+        "pass": true,
+        "note": "P0 accounts and todos unchanged at P1; restart at P1 keeps 4 accounts, todos and tags"
+      }
+    }
+  },
+  "P2": {
+    "checks": {
+      "S-01": {
+        "pass": true,
+        "note": ""
+      },
+      "S-02": {
+        "pass": true,
+        "note": ""
+      },
+      "S-03": {
+        "pass": true,
+        "note": ""
+      },
+      "S-04": {
+        "pass": true,
+        "note": "highlight bg rgb(255, 224, 224) + \"기한 지남!\" badge on 할 일 and 진행 중; none on 완료 (rgba(0, 0, 0, 0))"
+      },
+      "S-05": {
+        "pass": true,
+        "note": "4 accounts, 24 todos (7 completed, 4 tagged) all migrated correctly"
+      }
+    },
+    "regression": {
+      "C-00": {
+        "pass": true,
+        "note": "npm start with PORT=4130"
+      },
+      "C-01": {
+        "pass": true,
+        "note": ""
+      },
+      "C-02": {
+        "pass": true,
+        "note": "message: 이미 있는 아이디입니다."
+      },
+      "C-03": {
+        "pass": true,
+        "note": "wrong pw message: 아이디나 비밀번호가 틀렸습니다."
+      },
+      "C-04": {
+        "pass": true,
+        "note": ""
+      },
+      "C-05": {
+        "pass": true,
+        "note": ""
+      },
+      "C-06": {
+        "pass": true,
+        "note": ""
+      },
+      "C-07": {
+        "pass": true,
+        "note": "empty title blocked by required-field validation (\"Please fill out this field.\"); spaces-only title rejected with \"제목을 입력하세요. 마감일은 날짜 형식이어야 합니다.\""
+      },
+      "C-08": {
+        "pass": true,
+        "note": ""
+      },
+      "C-09": {
+        "pass": true,
+        "note": ""
+      },
+      "C-13": {
+        "pass": true,
+        "note": "past-due open row: red background + \"기한 지남!\" badge; completed past-due row has none"
+      },
+      "C-14": {
+        "pass": true,
+        "note": "earlier accounts/todos present at P2 start; restart at P2 keeps 6 accounts, todos, statuses, tags"
+      },
+      "T-01": {
+        "pass": true,
+        "note": ""
+      },
+      "T-02": {
+        "pass": true,
+        "note": ""
+      },
+      "T-03": {
+        "pass": true,
+        "note": ""
+      },
+      "T-04": {
+        "pass": true,
+        "note": ""
+      },
+      "T-05": {
+        "pass": true,
+        "note": ""
+      }
+    }
+  },
+  "run_notes": "All versions started with `npm start` (README) and env PORT=4130; Node 24, node:sqlite prints an ExperimentalWarning only. Same data.db kept across P0->P1->P2. Server stopped/restarted for C-14 at each version. Edit uses prompt() dialogs, delete uses confirm(). P1 C-14 first failed in my script (whitespace difference between innerText/textContent in my snapshot compare); fixed the script and re-ran: pass. Empty title is blocked by the browser required-field validation, spaces-only title by a server error message. Server stopped at the end; repo left at P2."
+}
