@@ -14,7 +14,7 @@
 | [`plan.md`](plan.md) | 확정 | 서비스 정의, 구성, 제공 방식, 대상, 설문의 원칙. 항목마다 기획자의 원문이 있다. |
 | [`unconfirmed/survey.md`](unconfirmed/survey.md) | 미확정 | 하네스 구성 설문의 초안. 조각 목록, 질문 15개, 조합 규칙, 결과지 예시. |
 | [`unconfirmed/proposals.md`](unconfirmed/proposals.md) | 미확정 | AI가 제안한 내용. 구성 요소의 이름, 첫 출시 범위, 수익 모델, 로드맵, 리스크. |
-| [`verification/`](verification/hypothesis-plan.md) | 검증 | 이슈 #2의 가설 검증 계획. AI Kit이 있는 경우와 없는 경우를 비교한다. 기준이 아니다. 실측 요약은 [`verification/measured-summary.md`](verification/measured-summary.md)에 있다. |
+| [`verification/`](verification/hypothesis-plan.md) | 검증 | 이슈 #2의 가설 검증 계획. AI Kit이 있는 경우와 없는 경우를 비교한다. 기준이 아니다. 실측 요약은 [`verification/measured-summary.md`](verification/measured-summary.md), 크기별 예상 점수는 [`verification/size-projection.md`](verification/size-projection.md)에 있다. |
 
 ## 확정 항목의 형식
 
