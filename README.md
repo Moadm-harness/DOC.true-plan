@@ -6,6 +6,7 @@
 
 - **`plan.md`만 기준이다.** 기획자가 직접 결정한 내용만 있다.
 - **`unconfirmed/`는 기준이 아니다.** 아직 결정하지 않은 내용이다. 이 폴더의 내용을 확정으로 다루지 않는다.
+- **`implemented/`도 기준이 아니다.** PR에서 구현한 정의다. 대부분 AI가 제안하고 PR에서 승인한 구현 결정이다. 기획자의 결정으로 다루지 않는다.
 
 ## 파일
 
@@ -15,6 +16,8 @@
 | [`unconfirmed/survey.md`](unconfirmed/survey.md) | 미확정 | 하네스 구성 설문의 초안. 조각 목록, 질문 15개, 조합 규칙, 결과지 예시. |
 | [`unconfirmed/proposals.md`](unconfirmed/proposals.md) | 미확정 | AI가 제안한 내용. 구성 요소의 이름, 첫 출시 범위, 수익 모델, 로드맵, 리스크. |
 | [`verification/`](verification/hypothesis-plan.md) | 검증 | 이슈 #2의 가설 검증 계획. AI Kit이 있는 경우와 없는 경우를 비교한다. 기준이 아니다. 실측 요약은 [`verification/measured-summary.md`](verification/measured-summary.md), 크기별 점수는 [`verification/size-projection.md`](verification/size-projection.md)에 있다. |
+| [`implemented/be-pr-8-ai-kit-api.md`](implemented/be-pr-8-ai-kit-api.md) | 구현됨 | BE PR #8. 나만의 AI Kit 만들기 API 14개, 계정의 키, 연결 명령어. |
+| [`implemented/be-pr-9-saas-info-mcp.md`](implemented/be-pr-9-saas-info-mcp.md) | 머지 전 | BE PR #9. SaaS Info MCP 서버, Paddle 구독 검증. |
 
 ## 확정 항목의 형식
 
