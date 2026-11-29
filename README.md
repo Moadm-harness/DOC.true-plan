@@ -19,6 +19,7 @@
 | [`implemented/be-pr-8-ai-kit-api.md`](implemented/be-pr-8-ai-kit-api.md) | 구현됨 | BE PR #8. 나만의 AI Kit 만들기 API 14개, 계정의 키, 연결 명령어. |
 | [`implemented/be-pr-9-saas-info-mcp.md`](implemented/be-pr-9-saas-info-mcp.md) | 머지 전 | BE PR #9. SaaS Info MCP 서버, Paddle 구독 검증. |
 | [`implemented/be-pr-11-safe-infra-mcp.md`](implemented/be-pr-11-safe-infra-mcp.md) | 구현됨 | BE PR #11. Safe Infra MCP 서버 묶음 1/4. 이메일 링크 로그인, OAuth 2.1, AWS 조회 tool 12개, 크리티컬 tool 4개의 차단. |
+| [`implemented/be-pr-13-key-vault.md`](implemented/be-pr-13-key-vault.md) | 구현됨 | BE PR #13. Key Vault. PC 설치형 CLI `moadm-vault`, 마스터 비밀번호 암호화, 로컬 MCP, 서버의 `POST /vault/mcp`. |
 
 ## 확정 항목의 형식
 
