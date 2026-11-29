@@ -41,7 +41,7 @@ Moadm 제품은 아직 없다. 그래서 기존 하네스로 대신한다. 이 �
 ## 격리 규칙
 
 1. **설정 폴더를 실행마다 나눈다.** 환경변수 `CLAUDE_CONFIG_DIR`을 `kit-1`, `kit-2`, `kit-3`, `bare-1`, `bare-2`, `bare-3`으로 각각 준다. Kit 쪽은 설치를 끝낸 템플릿 폴더 1개를 3번 복사한다.
-2. **작업 폴더는 `C:\Users\minmo` 밖에 둔다.** 예: `C:\moadm-exp\kit-1\app`. 이유: `C:\Users\minmo\AGENTS.md`가 상위 폴더에서 자동으로 읽힌다. Bare 쪽이 오염된다.
+2. **작업 폴더는 `C:\Users\<사용자>` 밖에 둔다.** 예: `C:\moadm-exp\kit-1\app`. 이유: `C:\Users\<사용자>\AGENTS.md`가 상위 폴더에서 자동으로 읽힌다. Bare 쪽이 오염된다.
 3. **전역 `~/.claude/CLAUDE.md`를 읽지 않는다.** `CLAUDE_CONFIG_DIR`을 바꾸면 읽지 않는다. 실행 전에 Bare 로그에서 확인한다.
 4. **claude-mem의 저장소를 실행마다 나눈다.** 환경변수 `CLAUDE_MEM_DATA_DIR`을 실행마다 다르게 준다. 같은 실행의 P0 → P1 → P2는 기억을 공유한다. 다른 실행과는 공유하지 않는다.
 5. **claude-mem의 백그라운드 프로세스를 확인한다.** 이 프로세스가 포트 1개를 같이 쓰면 실행이 서로 섞인다. 실행을 1개씩 순서대로 한다. 실행 사이에 프로세스를 끈다. (실행 전에 확인해야 한다. 아직 확인하지 않았다.)
@@ -163,7 +163,7 @@ Moadm 제품은 아직 없다. 그래서 기존 하네스로 대신한다. 이 �
 
 ### 실험 폴더 밖에서 바뀐 것
 
-- claude-mem의 설치 훅이 `C:\Users\minmo\AppData\Local\claude-mem\bin\claude-mem.exe`를 설치했다. 그 폴더를 사용자 `Path` 환경변수에 넣었다. 실험 뒤에 되돌릴지 사용자가 정한다.
+- claude-mem의 설치 훅이 `C:\Users\<사용자>\AppData\Local\claude-mem\bin\claude-mem.exe`를 설치했다. 그 폴더를 사용자 `Path` 환경변수에 넣었다. 실험 뒤에 되돌릴지 사용자가 정한다.
 
 ## 정하지 않은 것
 
